@@ -4,6 +4,9 @@ import { Paths } from "./paths";
 import { HomePage } from "@/pages/home";
 import { ProjectsPage } from "@/pages/projects";
 import { ProjectsDetailPage } from "@/pages/projects/project-detail";
+import { AboutPage } from "@/pages/about";
+import { ContactPage } from "@/pages/contact";
+import { ExperiencesDetailPage } from "@/pages/experiences/experience-detail";
 
 export const RoutesPath = () => {
   return (
@@ -15,6 +18,12 @@ export const RoutesPath = () => {
           path={Paths.PROJECTS_DETAIL_ROUTE}
           element={<ProjectsDetailPage />}
         />
+        <Route path={Paths.ABOUT} element={<AboutPage />} />
+        <Route
+          path={Paths.WORK_EXPERIENCE_ROUTE}
+          element={<ExperiencesDetailPage />}
+        />
+        <Route path={Paths.CONTACT} element={<ContactPage />} />
       </Route>
     </Routes>
   );

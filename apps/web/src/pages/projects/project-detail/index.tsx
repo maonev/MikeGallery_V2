@@ -5,7 +5,7 @@ import { MoveUpRight } from "lucide-react";
 import { useParams } from "react-router";
 import { ProjectSection } from "./section/ProjectSection";
 import { ProjectPager } from "./section/ProjectPager";
-import { ProjectCard } from "../ProjectCard";
+import { OtherProjectsCard } from "./section/OtherProjectsCard";
 
 export const ProjectsDetailPage = () => {
   const { slug } = useParams();
@@ -22,16 +22,27 @@ export const ProjectsDetailPage = () => {
   return (
     <Container>
       <div className="flex flex-col gap-10 md:flex-row md:items-center lg:gap-16">
-        <div className="flex flex-col gap-6 md:gap-10 md:w-3/4">
-          <div className="flex items-center gap-3">
-            <h1 className="text-white text-2xl font-medium md:text-3xl lg:text-4xl">
-              {project.title}
-            </h1>
-            <img
-              src={project.imageUrl}
-              alt=""
-              className="size-6 rounded-sm md:size-8"
-            />
+        <div className="flex flex-col gap-8 md:gap-10 md:w-3/4">
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center gap-3">
+              <h1 className="text-white text-2xl font-medium md:text-3xl lg:text-4xl">
+                {project.title}
+              </h1>
+              <img
+                src={project.imageUrl}
+                alt=""
+                className="size-6 rounded-sm md:size-8"
+              />
+            </div>
+            <div className="flex max-w-xs flex-wrap gap-2">
+              {project.techStack.map((t) => (
+                <span
+                  key={t}
+                  className="whitespace-nowrap rounded-full border border-white/20 px-3.5 py-1.5 text-xs text-white">
+                  {t}
+                </span>
+              ))}
+            </div>
           </div>
           <ProjectDescription desc={project.desc} />
           <div className="flex flex-wrap gap-2">
@@ -50,7 +61,7 @@ export const ProjectsDetailPage = () => {
                 <MoveUpRight
                   size={10}
                   strokeWidth={3}
-                  className="transition-transform group-hover:animate-bounce"
+                  className="transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:-translate-y-1"
                 />
               </a>
             ))}
@@ -67,8 +78,12 @@ export const ProjectsDetailPage = () => {
       </div>
       <div className="flex flex-col my-20 gap-10 lg:gap-20">
         <div className="flex flex-col items-center justify-center py-6 gap-4 border-b border-white/50">
-          <h2 className="text-white text-4xl font-bold md:text-5xl">Project Detail</h2>
-          <p className="text-gray-500 text-[10px] font-semibold md:text-xs">Detail About The Project</p>
+          <h2 className="text-white text-4xl font-bold md:text-5xl">
+            Project Detail
+          </h2>
+          <p className="text-gray-500 text-[10px] font-semibold md:text-xs">
+            Detail About The Project
+          </p>
         </div>
         {project.sections.map((section) => (
           <ProjectSection key={section.id} section={section} />
@@ -82,7 +97,7 @@ export const ProjectsDetailPage = () => {
           </h2>
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {otherProjects.map((p) => (
-              <ProjectCard key={p.id} project={p} />
+              <OtherProjectsCard key={p.id} project={p} />
             ))}
           </div>
         </section>

@@ -9,6 +9,7 @@ export type Project = {
   desc: string;
   links: Record<string, string>;
   sections: SectionProject[];
+  techStack: string[];
 };
 
 export type SectionProject = {
@@ -26,6 +27,14 @@ export const PROJECTS: Project[] = [
     category: "Blue",
     imageUrl: "https://picsum.photos/id/10/800/600",
     isFeatured: true,
+    techStack: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Redis",
+      "WebSockets",
+    ],
     desc:
       "A real-time analytics workspace built for high-frequency teams.\n\n" +
       "I streamlined the query pipeline and cut dashboard load times from 2.4s down to 380ms across more than 14,000 daily active workspaces.\n" +
@@ -62,6 +71,14 @@ export const PROJECTS: Project[] = [
     category: "Green",
     imageUrl: "https://picsum.photos/id/15/800/600",
     isFeatured: false,
+    techStack: [
+      "React",
+      "TypeScript",
+      "NestJS",
+      "MongoDB",
+      "Tailwind CSS",
+      "Stripe",
+    ],
     desc:
       "An eco-focused storefront with fast local search and curated bundles.\n\n" +
       "Rebuilding the catalog filter and checkout flow supported over 8,500 monthly orders with an average response time under 120ms.",
@@ -96,6 +113,14 @@ export const PROJECTS: Project[] = [
     category: "Blue",
     imageUrl: "https://picsum.photos/id/20/800/600",
     isFeatured: true,
+    techStack: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Node.js",
+      "PostgreSQL",
+    ],
     desc:
       "A collaborative task board designed for product squads shipping weekly releases.\n\n" +
       "Introducing keyboard shortcuts and optimistic updates saved teams roughly 4 hours per week on sprint triage.\n" +
@@ -132,6 +157,14 @@ export const PROJECTS: Project[] = [
     category: "Green",
     imageUrl: "https://picsum.photos/id/28/800/600",
     isFeatured: false,
+    techStack: [
+      "Next.js",
+      "TypeScript",
+      "Mapbox GL",
+      "IndexedDB",
+      "Tailwind CSS",
+      "PWA",
+    ],
     desc:
       "An interactive travel guide for outdoor trails and weekend getaways.\n\n" +
       "Added offline route maps across 45 trailheads and handled over 32,000 itinerary saves during peak season.",
@@ -166,6 +199,14 @@ export const PROJECTS: Project[] = [
     category: "Purple",
     imageUrl: "https://picsum.photos/id/37/800/600",
     isFeatured: true,
+    techStack: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Radix UI",
+      "Storybook",
+      "Vite",
+    ],
     desc:
       "A modular UI component library and documentation hub.\n\n" +
       "Standardized 36 accessible primitives and tokens that brought average feature delivery time from 5 days down to 2 days.\n" +
@@ -201,6 +242,14 @@ export const PROJECTS: Project[] = [
     category: "Blue",
     imageUrl: "https://picsum.photos/id/42/800/600",
     isFeatured: false,
+    techStack: [
+      "Laravel",
+      "MySQL",
+      "Livewire",
+      "Tailwind CSS",
+      "Redis",
+      "Docker",
+    ],
     desc:
       "An inventory tracking tool for multi-warehouse operations.\n\n" +
       "Synced stock counts across 6 regional hubs and tracked over 120,000 SKU movements with fewer manual count mismatches.",
@@ -236,6 +285,14 @@ export const PROJECTS: Project[] = [
     category: "Orange",
     imageUrl: "https://picsum.photos/id/49/800/600",
     isFeatured: false,
+    techStack: [
+      "Next.js",
+      "Payload CMS",
+      "MongoDB",
+      "TypeScript",
+      "Tailwind CSS",
+      "Cloudflare R2",
+    ],
     desc:
       "A visual portfolio and client proofing gallery for creative directors.\n\n" +
       "Optimized high-res image delivery across 18 client galleries while keeping first paint under 0.9s on mobile.\n" +
@@ -271,6 +328,14 @@ export const PROJECTS: Project[] = [
     category: "Green",
     imageUrl: "https://picsum.photos/id/54/800/600",
     isFeatured: false,
+    techStack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Zustand",
+      "IndexedDB",
+    ],
     desc:
       "A lightweight daily habit and focus timer web app.\n\n" +
       "Helped over 6,200 active users log more than 95,000 focused sessions with zero-friction streak tracking.",
@@ -305,6 +370,14 @@ export const PROJECTS: Project[] = [
     category: "Purple",
     imageUrl: "https://picsum.photos/id/60/800/600",
     isFeatured: true,
+    techStack: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion",
+      "NestJS",
+      "PostgreSQL",
+    ],
     desc:
       "A SaaS product showcase and interactive pricing configurator.\n\n" +
       "Simplified 4 plan tiers and live calculator inputs, cutting average onboarding setup time from 18 minutes to 6 minutes.\n" +
@@ -341,6 +414,14 @@ export const PROJECTS: Project[] = [
     category: "Blue",
     imageUrl: "https://picsum.photos/id/76/800/600",
     isFeatured: false,
+    techStack: [
+      "Laravel",
+      "MySQL",
+      "Tailwind CSS",
+      "Alpine.js",
+      "Filament",
+      "Vercel",
+    ],
     desc:
       "A community event directory and RSVP hub for local tech meetups.\n\n" +
       "Hosted schedules for 240+ gatherings and streamlined check-in flows for roughly 11,000 total attendees.",
@@ -375,6 +456,14 @@ export const PROJECTS: Project[] = [
     category: "Orange",
     imageUrl: "https://picsum.photos/id/88/800/600",
     isFeatured: false,
+    techStack: [
+      "Next.js",
+      "MDX",
+      "TypeScript",
+      "Tailwind CSS",
+      "Lighthouse",
+      "Vercel",
+    ],
     desc:
       "A distraction-free reading and essay platform with clean typographic hierarchy.\n\n" +
       "Tuned layout rhythm and article prefetching for over 19,000 monthly readers.\n" +
@@ -398,7 +487,7 @@ export const PROJECTS: Project[] = [
         id: "s2",
         title: "Instant Article Prefetching",
         description:
-          "By observing viewport intersectionss and hovering intent on essay links, next-chapter payloads are pre-rendered silently in the background so navigating between multi-part series feels like turning physical pages.",
+          "By observing viewport intersections and hovering intent on essay links, next-chapter payloads are pre-rendered silently in the background so navigating between multi-part series feels like turning physical pages.",
         imageUrls: ["https://picsum.photos/id/450/1200/900"],
       },
     ],
@@ -410,6 +499,14 @@ export const PROJECTS: Project[] = [
     category: "Green",
     imageUrl: "https://picsum.photos/id/103/800/600",
     isFeatured: false,
+    techStack: [
+      "React",
+      "TypeScript",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "Tailwind CSS",
+    ],
     desc:
       "A project scope and budget estimator built for independent studios.\n\n" +
       "Reduced quote turnaround from 2 days to under 10 minutes across more than 1,800 generated proposals.",
@@ -445,6 +542,7 @@ export const PROJECTS: Project[] = [
     category: "Blue",
     imageUrl: "https://picsum.photos/id/119/800/600",
     isFeatured: false,
+    techStack: ["Go", "React", "TypeScript", "Redis", "PostgreSQL", "Docker"],
     desc:
       "An infrastructure status page and incident timeline monitor.\n\n" +
       "Aggregated health checks across 28 microservices and kept alert-to-page latency under 3 seconds.\n" +
@@ -480,6 +578,14 @@ export const PROJECTS: Project[] = [
     category: "Purple",
     imageUrl: "https://picsum.photos/id/128/800/600",
     isFeatured: false,
+    techStack: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Shadcn UI",
+      "Base UI",
+      "Vite",
+    ],
     desc:
       "A design system playground for testing theme tokens and responsive states.\n\n" +
       "Consolidated 50+ inconsistent button and modal variants into 12 unified patterns.",
@@ -514,6 +620,14 @@ export const PROJECTS: Project[] = [
     category: "Orange",
     imageUrl: "https://picsum.photos/id/142/800/600",
     isFeatured: false,
+    techStack: [
+      "Next.js",
+      "TypeScript",
+      "Express.js",
+      "MySQL",
+      "Tailwind CSS",
+      "Twilio",
+    ],
     desc:
       "A digital menu and table reservation experience for a neighborhood kitchen.\n\n" +
       "Handled over 4,300 table bookings and cut phone reservation volume in half.\n" +

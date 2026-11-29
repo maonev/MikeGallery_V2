@@ -31,17 +31,17 @@ export const HeroSection = () => {
 
         <motion.span
           aria-hidden
-          className="absolute -top-3 right-4 h-6 w-20 rounded-full border border-button-primary"
-          animate={{ y: [0, -10, 0] }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -top-3 right-4 h-6 w-20 rounded-full border-3 border-button-primary"
+          animate={{ x: [0, -10, 0] }}
+          transition={{ duration: 1, repeat: Infinity, ease: "easeInOut" }}
         />
 
         <motion.span
           aria-hidden
-          className="absolute -left-4 bottom-10 h-24 w-8 rounded-full border border-button-primary"
-          animate={{ y: [0, 12, 0], opacity: [0.5, 1, 0.5] }}
+          className="absolute -left-4 bottom-10 h-24 w-8 rounded-full border-3 border-button-primary"
+          animate={{ y: [0, 12, 0] }}
           transition={{
-            duration: 5,
+            duration: 1,
             repeat: Infinity,
             ease: "easeInOut",
             delay: 1,

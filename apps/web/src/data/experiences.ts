@@ -1,0 +1,382 @@
+export type Experience = {
+  id: string;
+  slug: string;
+  company: string;
+  role: string;
+  startYear: number;
+  endYear: number | null; // null = masih berjalan
+  imageUrls: string[];
+  testimonials: ExperienceTestimonial[];
+};
+
+export type ExperienceTestimonial = {
+  id: string;
+  name: string;
+  role: string;
+  photoUrl: string;
+  highlight: string;
+  quote: string;
+};
+
+export const EXPERIENCES: Experience[] = [
+  {
+    id: "1",
+    slug: "spotify",
+    company: "Spotify",
+    role: "Junior Front-end Developer",
+    startYear: 2016,
+    endYear: 2017,
+    imageUrls: [
+      "https://picsum.photos/id/1/1200/800",
+      "https://picsum.photos/id/26/1200/800",
+      "https://picsum.photos/id/48/1200/800",
+      "https://picsum.photos/id/60/1200/800",
+      "https://picsum.photos/id/96/1200/800",
+      "https://picsum.photos/id/119/1200/800",
+    ],
+    testimonials: [
+      {
+        id: "t1",
+        name: "Marcus Lindqvist",
+        role: "Engineering Manager, Web Player",
+        photoUrl: "https://i.pravatar.cc/600?img=11",
+        highlight: "Fast learner with sharp UI instincts",
+        quote:
+          "Even as a junior developer, he picked up our internal playback state architecture in record time and consistently delivered smooth, accessible playlist interactions ahead of schedule.",
+      },
+      {
+        id: "t2",
+        name: "Astrid Solberg",
+        role: "Senior Product Designer",
+        photoUrl: "https://i.pravatar.cc/600?img=5",
+        highlight: "Obsessed with micro-interactions and polish",
+        quote:
+          "Working with him on the desktop browse view was effortless. He caught subtle spacing and keyboard focus edge cases before they ever reached QA review.",
+      },
+    ],
+  },
+  {
+    id: "2",
+    slug: "airbnb",
+    company: "Airbnb",
+    role: "Front-end Developer",
+    startYear: 2017,
+    endYear: 2018,
+    imageUrls: [
+      "https://picsum.photos/id/101/1200/800",
+      "https://picsum.photos/id/122/1200/800",
+      "https://picsum.photos/id/145/1200/800",
+      "https://picsum.photos/id/164/1200/800",
+      "https://picsum.photos/id/175/1200/800",
+      "https://picsum.photos/id/188/1200/800",
+    ],
+    testimonials: [
+      {
+        id: "t1",
+        name: "Elena Rostova",
+        role: "Tech Lead, Guest Experience",
+        photoUrl: "https://i.pravatar.cc/600?img=9",
+        highlight: "Raised the bar on mobile web performance",
+        quote:
+          "He refactored our search map drawer and image lazy-loading pipeline, noticeably improving interaction responsiveness for travelers browsing on slower mobile networks.",
+      },
+      {
+        id: "t2",
+        name: "David Okafor",
+        role: "Staff Front-end Engineer",
+        photoUrl: "https://i.pravatar.cc/600?img=12",
+        highlight: "Reliable collaborator across time zones",
+        quote:
+          "His pull requests were always clean, well-tested, and easy to review. He brought calm, structured problem-solving during our peak summer booking launch.",
+      },
+    ],
+  },
+  {
+    id: "3",
+    slug: "stripe",
+    company: "Stripe",
+    role: "UI Engineer",
+    startYear: 2018,
+    endYear: 2019,
+    imageUrls: [
+      "https://picsum.photos/id/201/1200/800",
+      "https://picsum.photos/id/214/1200/800",
+      "https://picsum.photos/id/225/1200/800",
+      "https://picsum.photos/id/239/1200/800",
+      "https://picsum.photos/id/252/1200/800",
+      "https://picsum.photos/id/267/1200/800",
+    ],
+    testimonials: [
+      {
+        id: "t1",
+        name: "Claire Beaumont",
+        role: "Design Systems Lead",
+        photoUrl: "https://i.pravatar.cc/600?img=20",
+        highlight: "Precision engineering for complex financial UI",
+        quote:
+          "Building checkout and dashboard components requires zero tolerance for visual bugs. He crafted rock-solid primitives that scaled cleanly across dozens of merchant workflows.",
+      },
+      {
+        id: "t2",
+        name: "Kenji Takahashi",
+        role: "Senior Product Manager",
+        photoUrl: "https://i.pravatar.cc/600?img=14",
+        highlight: "Turned dense API docs into intuitive flows",
+        quote:
+          "He bridged the gap between technical documentation and interactive UI previews, helping developers integrate payment intents in half the usual time.",
+      },
+    ],
+  },
+  {
+    id: "4",
+    slug: "netflix",
+    company: "Netflix",
+    role: "Front-end Engineer",
+    startYear: 2019,
+    endYear: 2020,
+    imageUrls: [
+      "https://picsum.photos/id/281/1200/800",
+      "https://picsum.photos/id/299/1200/800",
+      "https://picsum.photos/id/310/1200/800",
+      "https://picsum.photos/id/326/1200/800",
+      "https://picsum.photos/id/341/1200/800",
+      "https://picsum.photos/id/357/1200/800",
+    ],
+    testimonials: [
+      {
+        id: "t1",
+        name: "Devon Brooks",
+        role: "Director of UI Engineering",
+        photoUrl: "https://i.pravatar.cc/600?img=33",
+        highlight: "60fps animations on low-powered devices",
+        quote:
+          "He has a rare talent for profiling render bottlenecks. The title preview carousel he optimized ran butter-smooth even on older smart TVs and entry-level laptops.",
+      },
+      {
+        id: "t2",
+        name: "Maya Lin",
+        role: "Senior A/B Experimentation Lead",
+        photoUrl: "https://i.pravatar.cc/600?img=25",
+        highlight: "Data-driven mindset with zero ego",
+        quote:
+          "We shipped over a dozen high-traffic discovery experiments together. He instrumented clean telemetry and iterated rapidly whenever user metrics pointed in a new direction.",
+      },
+    ],
+  },
+  {
+    id: "5",
+    slug: "vercel",
+    company: "Vercel",
+    role: "Software Engineer, Web",
+    startYear: 2020,
+    endYear: 2021,
+    imageUrls: [
+      "https://picsum.photos/id/368/1200/800",
+      "https://picsum.photos/id/379/1200/800",
+      "https://picsum.photos/id/390/1200/800",
+      "https://picsum.photos/id/401/1200/800",
+      "https://picsum.photos/id/412/1200/800",
+      "https://picsum.photos/id/425/1200/800",
+    ],
+    testimonials: [
+      {
+        id: "t1",
+        name: "Lucas Meyer",
+        role: "Principal Developer Experience Engineer",
+        photoUrl: "https://i.pravatar.cc/600?img=52",
+        highlight: "Deep mastery of Next.js and edge rendering",
+        quote:
+          "He helped streamline our deployment logs and build analytics dashboard, turning real-time streaming output into an interface developers genuinely love using every day.",
+      },
+      {
+        id: "t2",
+        name: "Hannah Park",
+        role: "Staff Product Designer",
+        photoUrl: "https://i.pravatar.cc/600?img=32",
+        highlight: "Minimalist aesthetic with maximum clarity",
+        quote:
+          "His sense for dark-mode contrast, typography, and keyboard-driven navigation elevated the entire project settings experience.",
+      },
+    ],
+  },
+  {
+    id: "6",
+    slug: "meta",
+    company: "Meta",
+    role: "Full-stack Developer",
+    startYear: 2021,
+    endYear: 2022,
+    imageUrls: [
+      "https://picsum.photos/id/433/1200/800",
+      "https://picsum.photos/id/445/1200/800",
+      "https://picsum.photos/id/456/1200/800",
+      "https://picsum.photos/id/469/1200/800",
+      "https://picsum.photos/id/478/1200/800",
+      "https://picsum.photos/id/490/1200/800",
+    ],
+    testimonials: [
+      {
+        id: "t1",
+        name: "Tariq Al-Mansoor",
+        role: "Engineering Manager, Creator Tools",
+        photoUrl: "https://i.pravatar.cc/600?img=59",
+        highlight: "Seamless execution from GraphQL to React",
+        quote:
+          "Transitioning into full-stack ownership at massive scale isn't easy, yet he effortlessly owned end-to-end delivery for our creator monetization insights suite.",
+      },
+      {
+        id: "t2",
+        name: "Sophie Laurent",
+        role: "Product Lead",
+        photoUrl: "https://i.pravatar.cc/600?img=44",
+        highlight: "Solves ambiguous problems with clarity",
+        quote:
+          "Whenever requirements were still evolving, he built rapid interactive prototypes that aligned engineering and design stakeholders within days.",
+      },
+    ],
+  },
+  {
+    id: "7",
+    slug: "microsoft",
+    company: "Microsoft",
+    role: "Software Engineer II",
+    startYear: 2022,
+    endYear: 2023,
+    imageUrls: [
+      "https://picsum.photos/id/503/1200/800",
+      "https://picsum.photos/id/515/1200/800",
+      "https://picsum.photos/id/528/1200/800",
+      "https://picsum.photos/id/539/1200/800",
+      "https://picsum.photos/id/551/1200/800",
+      "https://picsum.photos/id/563/1200/800",
+    ],
+    testimonials: [
+      {
+        id: "t1",
+        name: "Nathaniel Reed",
+        role: "Principal Software Architect",
+        photoUrl: "https://i.pravatar.cc/600?img=60",
+        highlight: "Enterprise-grade reliability and clean TypeScript",
+        quote:
+          "His architectural rigor around type safety, accessibility compliance, and modular state management set a strong precedent across our collaborative web workspace team.",
+      },
+      {
+        id: "t2",
+        name: "Priya Nair",
+        role: "Senior Program Manager",
+        photoUrl: "https://i.pravatar.cc/600?img=47",
+        highlight: "Dependable anchor during major releases",
+        quote:
+          "He consistently anticipated edge cases in multi-tenant permissions and delivered polished features without a single regression on release day.",
+      },
+    ],
+  },
+  {
+    id: "8",
+    slug: "google",
+    company: "Google",
+    role: "Senior Front-end Engineer",
+    startYear: 2023,
+    endYear: 2024,
+    imageUrls: [
+      "https://picsum.photos/id/575/1200/800",
+      "https://picsum.photos/id/588/1200/800",
+      "https://picsum.photos/id/599/1200/800",
+      "https://picsum.photos/id/610/1200/800",
+      "https://picsum.photos/id/622/1200/800",
+      "https://picsum.photos/id/635/1200/800",
+    ],
+    testimonials: [
+      {
+        id: "t1",
+        name: "Daniel Cho",
+        role: "Staff Software Engineer, Cloud Console",
+        photoUrl: "https://i.pravatar.cc/600?img=68",
+        highlight: "Cut bundle size and boosted Core Web Vitals",
+        quote:
+          "He led a critical front-end performance initiative that trimmed initial JavaScript payloads by over 35% while mentoring newer engineers on modern rendering patterns.",
+      },
+      {
+        id: "t2",
+        name: "Camila Morales",
+        role: "UX Research & Design Lead",
+        photoUrl: "https://i.pravatar.cc/600?img=49",
+        highlight: "Champion for inclusive, accessible design",
+        quote:
+          "He treated keyboard navigation and screen-reader ergonomics as first-class citizens, making complex cloud configuration workflows approachable for everyone.",
+      },
+    ],
+  },
+  {
+    id: "9",
+    slug: "nvidia",
+    company: "NVIDIA",
+    role: "Senior Full-stack Engineer",
+    startYear: 2024,
+    endYear: 2025,
+    imageUrls: [
+      "https://picsum.photos/id/646/1200/800",
+      "https://picsum.photos/id/658/1200/800",
+      "https://picsum.photos/id/669/1200/800",
+      "https://picsum.photos/id/680/1200/800",
+      "https://picsum.photos/id/692/1200/800",
+      "https://picsum.photos/id/704/1200/800",
+    ],
+    testimonials: [
+      {
+        id: "t1",
+        name: "Vikram Patel",
+        role: "Engineering Manager, AI Developer Portal",
+        photoUrl: "https://i.pravatar.cc/600?img=53",
+        highlight: "Built high-throughput telemetry dashboards",
+        quote:
+          "He architected real-time GPU cluster monitoring views capable of streaming thousands of metrics per second without dropping a single frame in the browser.",
+      },
+      {
+        id: "t2",
+        name: "Rachel Lindholm",
+        role: "Senior Technical Product Manager",
+        photoUrl: "https://i.pravatar.cc/600?img=41",
+        highlight: "Bridges deep infrastructure with crisp UX",
+        quote:
+          "Few engineers can design scalable backend APIs in the morning and refine subtle Framer Motion transitions in the afternoon—he does both at an elite level.",
+      },
+    ],
+  },
+  {
+    id: "10",
+    slug: "openai",
+    company: "OpenAI",
+    role: "Staff Full-stack Engineer",
+    startYear: 2025,
+    endYear: null,
+    imageUrls: [
+      "https://picsum.photos/id/715/1200/800",
+      "https://picsum.photos/id/728/1200/800",
+      "https://picsum.photos/id/739/1200/800",
+      "https://picsum.photos/id/755/1200/800",
+      "https://picsum.photos/id/768/1200/800",
+      "https://picsum.photos/id/780/1200/800",
+    ],
+    testimonials: [
+      {
+        id: "t1",
+        name: "Jordan Vance",
+        role: "Head of Applied Web Engineering",
+        photoUrl: "https://i.pravatar.cc/600?img=57",
+        highlight: "Sets the technical vision for real-time AI UX",
+        quote:
+          "From streaming token rendering to resilient API orchestration, his systems thinking enables our product teams to ship groundbreaking interactive experiences at blistering speed.",
+      },
+      {
+        id: "t2",
+        name: "Nadia Kowalski",
+        role: "Staff Product Designer",
+        photoUrl: "https://i.pravatar.cc/600?img=36",
+        highlight: "Turns frontier models into effortless tools",
+        quote:
+          "He has an extraordinary eye for simplicity. No matter how complex the underlying model pipeline is, the interface he ships feels immediate, calm, and intuitive.",
+      },
+    ],
+  },
+];

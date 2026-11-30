@@ -1,7 +1,7 @@
 import { Container } from "@/components/Container";
+import ReflectiveCard from "@/components/ui/ReflectiveCard";
 import { ShinyButton } from "@/components/ui/shiny-button";
 import { Paths } from "@/routes/paths";
-import { motion } from "motion/react";
 import { Link } from "react-router";
 
 export const HeroSection = () => {
@@ -23,30 +23,33 @@ export const HeroSection = () => {
         </Link>
       </div>
       <div className="relative w-full max-w-sm">
-        <img
-          src="/img/michaels.jpg"
-          alt=""
-          className="rounded-3xl object-cover object-top aspect-square md:aspect-3/4"
-        />
-
-        <motion.span
-          aria-hidden
-          className="absolute -top-3 right-4 h-6 w-20 rounded-full border-3 border-button-primary"
-          animate={{ x: [0, -10, 0] }}
-          transition={{ duration: 1, repeat: Infinity, ease: "easeInOut" }}
-        />
-
-        <motion.span
-          aria-hidden
-          className="absolute -left-4 bottom-10 h-24 w-8 rounded-full border-3 border-button-primary"
-          animate={{ y: [0, 12, 0] }}
-          transition={{
-            duration: 1,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 1,
-          }}
-        />
+        <ReflectiveCard
+          name="Michael Valentino W"
+          role="Fullstack Developer"
+          idLabel="GITHUB"
+          idValue="maonev"
+          webcam={false}
+          tint="#f3cf8a"
+          metalness={1}
+          roughness={0.85}
+          blurStrength={6}
+          shine={2}
+          glare={0.5}
+          grayscale={1}
+          warp={0.6}
+          warpScale={1}
+          bevel={12}
+          tiltStrength={12}
+          radius={24}
+          enableTilt
+          intro>
+          <img
+            src="/img/michaels.jpg"
+            alt="Michael"
+            className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-top opacity-80 mix-blend-overlay"
+          />
+          <div className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-black/80 via-black/20 to-transparent" />
+        </ReflectiveCard>
       </div>
     </Container>
   );

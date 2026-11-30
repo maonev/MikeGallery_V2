@@ -1,21 +1,22 @@
-export type Experience = {
-  id: string;
-  slug: string;
-  company: string;
-  role: string;
-  startYear: number;
-  endYear: number | null; // null = masih berjalan
-  imageUrls: string[];
-  testimonials: ExperienceTestimonial[];
-};
-
-export type ExperienceTestimonial = {
+type ExperienceTestimonial = {
   id: string;
   name: string;
   role: string;
   photoUrl: string;
   highlight: string;
   quote: string;
+};
+
+export type Experience = {
+  id: string;
+  slug: string;
+  company: string;
+  role: string;
+  startYear: number;
+  endYear: number | null;
+  desc: string;
+  imageUrls: string[];
+  testimonials: ExperienceTestimonial[];
 };
 
 export const EXPERIENCES: Experience[] = [
@@ -26,6 +27,10 @@ export const EXPERIENCES: Experience[] = [
     role: "Junior Front-end Developer",
     startYear: 2016,
     endYear: 2017,
+    desc:
+      "Web player and personalized discovery surfaces built for millions of daily listeners.\n\n" +
+      "I helped wire up the front-end recommendation carousels for Discover Weekly and Daily Mix, translating audio-affinity scores from the recommendation algorithm into responsive, keyboard-accessible playlist rows.\n" +
+      "Reworking how track artwork and queue states preloaded cut initial browse latency by 32% on lower-end browsers while keeping audio playback uninterrupted across route transitions.",
     imageUrls: [
       "https://picsum.photos/id/1/1200/800",
       "https://picsum.photos/id/26/1200/800",
@@ -62,6 +67,10 @@ export const EXPERIENCES: Experience[] = [
     role: "Front-end Developer",
     startYear: 2017,
     endYear: 2018,
+    desc:
+      "Interactive map search and multi-step booking flows for global stays.\n\n" +
+      "I rebuilt the split-screen map pin clustering and date-range availability picker so travelers could pan across dense neighborhoods without dropping frames.\n" +
+      "Introducing progressive image placeholders and smarter client-side caching lifted mobile web search-to-checkout conversion across international markets with spotty cellular connections.",
     imageUrls: [
       "https://picsum.photos/id/101/1200/800",
       "https://picsum.photos/id/122/1200/800",
@@ -98,6 +107,10 @@ export const EXPERIENCES: Experience[] = [
     role: "UI Engineer",
     startYear: 2018,
     endYear: 2019,
+    desc:
+      "Embeddable payment elements and merchant billing dashboards built for zero-error financial workflows.\n\n" +
+      "I engineered accessible card-input validation, dynamic currency formatting, and real-time webhook event inspectors used by thousands of SaaS founders daily.\n" +
+      "Standardizing our focus-management and error-recovery patterns cut checkout abandonment on mobile browsers while keeping strict PCI-isolated iframe boundaries intact.",
     imageUrls: [
       "https://picsum.photos/id/201/1200/800",
       "https://picsum.photos/id/214/1200/800",
@@ -134,6 +147,10 @@ export const EXPERIENCES: Experience[] = [
     role: "Front-end Engineer",
     startYear: 2019,
     endYear: 2020,
+    desc:
+      "High-frame-rate title browsing and interactive trailer preview experiences across web and living-room devices.\n\n" +
+      "I optimized the GPU-composited row virtualization and hover-to-play video preview pipeline so catalogs with hundreds of titles scrolled effortlessly on constrained hardware.\n" +
+      "Partnering closely with the recommendation ranking team, I shipped multi-variant artwork A/B experiments that measurably lifted title click-through rates.",
     imageUrls: [
       "https://picsum.photos/id/281/1200/800",
       "https://picsum.photos/id/299/1200/800",
@@ -170,6 +187,10 @@ export const EXPERIENCES: Experience[] = [
     role: "Software Engineer, Web",
     startYear: 2020,
     endYear: 2021,
+    desc:
+      "Real-time deployment dashboards, edge network logs, and preview collaboration workflows for front-end teams.\n\n" +
+      "I built the virtualized streaming build-log viewer capable of rendering tens of thousands of terminal lines without freezing the browser main thread.\n" +
+      "I also refined the domain configuration wizard and git-branch preview inspector, cutting average project setup time from 9 minutes down to under 2 minutes.",
     imageUrls: [
       "https://picsum.photos/id/368/1200/800",
       "https://picsum.photos/id/379/1200/800",
@@ -206,6 +227,10 @@ export const EXPERIENCES: Experience[] = [
     role: "Full-stack Developer",
     startYear: 2021,
     endYear: 2022,
+    desc:
+      "Creator monetization analytics and cross-platform publishing tools operating at global social scale.\n\n" +
+      "I designed end-to-end GraphQL resolvers and React data-fetching boundaries that consolidated payout breakdowns, audience retention curves, and content scheduling into one unified studio.\n" +
+      "Introducing optimistic mutations and batched query deduplication cut redundant server round-trips by 40% during peak creator upload windows.",
     imageUrls: [
       "https://picsum.photos/id/433/1200/800",
       "https://picsum.photos/id/445/1200/800",
@@ -242,6 +267,10 @@ export const EXPERIENCES: Experience[] = [
     role: "Software Engineer II",
     startYear: 2022,
     endYear: 2023,
+    desc:
+      "Real-time collaborative document canvases and enterprise workspace governance for cloud productivity suites.\n\n" +
+      "I contributed to conflict-free state synchronization and granular role-based permission controls across shared team workspaces.\n" +
+      "Auditing our TypeScript strictness rules and shared component boundaries eliminated an entire class of multi-tab session bugs while achieving full WCAG 2.1 AA compliance.",
     imageUrls: [
       "https://picsum.photos/id/503/1200/800",
       "https://picsum.photos/id/515/1200/800",
@@ -278,6 +307,10 @@ export const EXPERIENCES: Experience[] = [
     role: "Senior Front-end Engineer",
     startYear: 2023,
     endYear: 2024,
+    desc:
+      "Cloud infrastructure consoles, IAM policy visualizers, and high-density resource monitors.\n\n" +
+      "I led a front-end architecture overhaul that split monolithic console bundles into route-level lazy modules, trimming initial JavaScript payloads by over 35%.\n" +
+      "I also designed a keyboard-first command palette and live query filter bar that helped DevOps engineers diagnose cluster anomalies in seconds.",
     imageUrls: [
       "https://picsum.photos/id/575/1200/800",
       "https://picsum.photos/id/588/1200/800",
@@ -314,6 +347,10 @@ export const EXPERIENCES: Experience[] = [
     role: "Senior Full-stack Engineer",
     startYear: 2024,
     endYear: 2025,
+    desc:
+      "GPU cluster telemetry portals and model-inference benchmarking workspaces for AI infrastructure teams.\n\n" +
+      "I architected WebSocket aggregation services and canvas-accelerated time-series charts capable of streaming thousands of hardware utilization metrics per second without UI stutter.\n" +
+      "Still refining a few multi-node topology views for massive clusters, but engineers can now spot thermal throttling and VRAM bottlenecks in real time.",
     imageUrls: [
       "https://picsum.photos/id/646/1200/800",
       "https://picsum.photos/id/658/1200/800",
@@ -350,6 +387,10 @@ export const EXPERIENCES: Experience[] = [
     role: "Staff Full-stack Engineer",
     startYear: 2025,
     endYear: null,
+    desc:
+      "Low-latency conversational interfaces, tool-calling sandboxes, and API developer playgrounds.\n\n" +
+      "I lead end-to-end architecture for streaming token pipelines, incremental markdown/code-block rendering, and resilient session state recovery across web and desktop clients.\n" +
+      "Working directly alongside research and product teams, I turn experimental reasoning and multimodal capabilities into calm, responsive interfaces used by millions daily.",
     imageUrls: [
       "https://picsum.photos/id/715/1200/800",
       "https://picsum.photos/id/728/1200/800",

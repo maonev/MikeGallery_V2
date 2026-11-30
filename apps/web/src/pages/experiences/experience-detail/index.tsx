@@ -1,7 +1,6 @@
 import { Container } from "@/components/Container";
 import { EXPERIENCES } from "@/data/experiences";
-import { ProjectDescription } from "@/features/project-detail/ProjectDescription";
-import { MoveUpRight } from "lucide-react";
+import { ExperienceDescription } from "@/features/experience-detail/ExperienceDescription";
 import { useParams } from "react-router";
 
 export const ExperiencesDetailPage = () => {
@@ -26,8 +25,8 @@ export const ExperiencesDetailPage = () => {
               className="size-6 rounded-sm md:size-8"
             /> */}
           </div>
-          <ProjectDescription desc={project.desc} />
-          <div className="flex flex-wrap gap-2">
+          <ExperienceDescription desc={exp.desc} />
+          {/* <div className="flex flex-wrap gap-2">
             {Object.entries(project.links).map(([label, url], index) => (
               <a
                 key={label}
@@ -47,25 +46,15 @@ export const ExperiencesDetailPage = () => {
                 />
               </a>
             ))}
-          </div>
+          </div> */}
         </div>
         <div className="relative flex items-center justify-center md:w-1/2">
           <img
-            src="/img/mockup.png"
+            src="/img/mockup1.png"
             alt=""
             className="w-full max-w-xs lg:max-w-sm object-contain"
           />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-black via-black/80 to-transparent" />
-        </div>
-      </div>
-      <div className="flex flex-col my-20 gap-10 lg:gap-20">
-        <div className="flex flex-col items-center justify-center py-6 gap-4 border-b border-white/50">
-          <h2 className="text-white text-4xl font-bold md:text-5xl">
-            Project Detail
-          </h2>
-          <p className="text-gray-500 text-[10px] font-semibold md:text-xs">
-            Detail About The Project
-          </p>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-linear-to-t from-black via-black/80 to-transparent" />
         </div>
       </div>
     </Container>

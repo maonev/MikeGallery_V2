@@ -37,26 +37,33 @@ export const Navbar = () => {
   }, []);
 
   return (
-    <nav>
+    <nav className="fixed inset-x-0 top-0 z-20 flex justify-center">
       <motion.div
+        initial={false}
         animate={{
-          backgroundColor: scrolled ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0)",
+          backgroundColor: scrolled
+            ? "rgba(255,255,255,0.1)"
+            : "rgba(255,255,255,0)",
+          borderColor: scrolled
+            ? "rgba(255,255,255,0.1)"
+            : "rgba(255,255,255,0)",
           backdropFilter: scrolled ? "blur(14px)" : "blur(0px)",
           boxShadow: scrolled
             ? "0 2px 24px 0 rgba(0,0,0,0.08)"
             : "0 0px 0px 0 rgba(0,0,0,0)",
         }}
         transition={{ duration: 0.35, ease: "easeInOut" }}
-        className={`${flexBetween} py-5 top-0 fixed z-20 w-full`}
+        className={`flex items-center justify-between border border-solid transition-[width,margin,padding,border-radius] duration-300 ease-in-out motion-reduce:transition-none ${
+          scrolled
+            ? "mt-3 w-[min(100%-3rem,77rem)] rounded-2xl px-5 py-3 md:w-[min(100%-5rem,75rem)]"
+            : "mt-0 w-full rounded-none px-6 py-5 md:px-12 lg:px-24"
+        }`}
         style={{ WebkitBackdropFilter: scrolled ? "blur(14px)" : "blur(0px)" }}>
         <div className={`${flexBetween} mx-auto w-7/8`}>
-          {/* left logo */}
           <Logo />
 
-          {/* center navlink (desktop) */}
           {isAboveLargeScreen && <NavMenu />}
 
-          {/* register button (desktop) || ham-menu (mobile) */}
           {isAboveLargeScreen ? (
             <UserMenu />
           ) : (
@@ -72,7 +79,7 @@ export const Navbar = () => {
                       animate={{ rotate: 0, opacity: 1 }}
                       exit={{ rotate: 90, opacity: 0 }}
                       transition={{ duration: 0.2 }}>
-                      <X className="h-8 w-8 text-white" />
+                      <X className="h-5 w-5 text-white" />
                     </motion.div>
                   ) : (
                     <motion.div
@@ -81,7 +88,7 @@ export const Navbar = () => {
                       animate={{ rotate: 0, opacity: 1 }}
                       exit={{ rotate: -90, opacity: 0 }}
                       transition={{ duration: 0.2 }}>
-                      <Menu className="h-8 w-8 text-white" />
+                      <Menu className="h-5 w-5 text-white" />
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -134,8 +141,9 @@ export const Navbar = () => {
             </DropdownMenu>
           )}
         </div>
-        <ScrollProgress />
       </motion.div>
+
+      <ScrollProgress />
     </nav>
   );
 };

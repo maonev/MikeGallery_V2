@@ -26,8 +26,8 @@ export const HeroSection = () => {
         <ReflectiveCard
           name="Michael Valentino W"
           role="Fullstack Developer"
-          idLabel="GITHUB"
-          idValue="maonev"
+          idLabel="EMAIL"
+          idValue="mikegalleryy@gmail.com"
           webcam={false}
           tint="#f3cf8a"
           metalness={1}

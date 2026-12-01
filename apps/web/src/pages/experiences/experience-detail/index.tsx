@@ -1,4 +1,5 @@
 import { Container } from "@/components/Container";
+import Masonry from "@/components/ui/Masonry";
 import { EXPERIENCES } from "@/data/experiences";
 import { ExperienceDescription } from "@/features/experience-detail/ExperienceDescription";
 import { useParams } from "react-router";
@@ -26,27 +27,6 @@ export const ExperiencesDetailPage = () => {
             /> */}
           </div>
           <ExperienceDescription desc={exp.desc} />
-          {/* <div className="flex flex-wrap gap-2">
-            {Object.entries(project.links).map(([label, url], index) => (
-              <a
-                key={label}
-                href={url}
-                target="_blank"
-                rel="noreferrer"
-                className={`group inline-flex items-center gap-1 rounded-md border border-gray-600 px-4 py-2 text-sm font-medium transition-colors ${
-                  index === 0
-                    ? "text-black bg-button-primary hover:bg-button-primary/90"
-                    : "text-white hover:bg-white hover:text-black"
-                }`}>
-                <span>{label}</span>
-                <MoveUpRight
-                  size={10}
-                  strokeWidth={3}
-                  className="transition-transform group-hover:animate-bounce"
-                />
-              </a>
-            ))}
-          </div> */}
         </div>
         <div className="relative flex items-center justify-center md:w-1/2">
           <img
@@ -55,6 +35,74 @@ export const ExperiencesDetailPage = () => {
             className="w-full max-w-xs lg:max-w-sm object-contain"
           />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-linear-to-t from-black via-black/80 to-transparent" />
+        </div>
+      </div>
+      
+      <div className="my-10 flex flex-col items-center gap-6 md:gap-10 lg:gap-12">
+        <h2 className="text-white text-3xl md:text-4xl lg:text-6xl">
+          Documentation
+        </h2>
+        <Masonry
+          items={exp.imageUrls}
+          columnWidth={240}
+          gap={10}
+          radius={10}
+          animateFrom="bottom"
+          hoverEffect="lift"
+          captions="none"
+          lightbox
+          draggable={false}
+          columns={2}
+          stagger={0.05}
+          duration={0.6}
+          bounce={0.36}
+          blurToFocus
+          focusOnHover
+          parallax={0}
+          revealOnScroll
+        />
+      </div>
+
+      <div className="my-10 px-5 flex flex-col items-center gap-2">
+        <h2 className="text-white text-3xl">Testimonials</h2>
+        <p className="text-gray-300 text-[10px] text-center">
+          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Amet sint
+          eaque ipsa ab, distinctio iusto, officiis voluptates voluptate
+          consequuntur iste corrupti, provident inventore deleniti soluta
+          adipisci dolor sequi perferendis ad.
+        </p>
+
+        <div className="my-10 flex flex-col gap-6">
+          {exp.testimonials.map((item, index) => {
+            const isEven = index % 2 === 0;
+
+            return (
+              <div
+                key={item.id}
+                className={`flex flex-col overflow-hidden bg-[#181818] md:flex-row ${
+                  isEven ? "md:flex-row" : "md:flex-row-reverse"
+                }`}>
+                <div className="aspect-square w-full shrink-0 md:aspect-auto md:w-[42%]">
+                  <img
+                    src={item.photoUrl}
+                    alt={item.name}
+                    className="h-full w-full object-cover grayscale"
+                  />
+                </div>
+
+                <div className="flex flex-1 flex-col justify-between p-8 md:p-10">
+                  <div>
+                    <h3 className="text-2xl font-bold leading-tight text-white md:text-3xl">
+                      “{item.highlight}”
+                    </h3>
+                    <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-zinc-400">
+                      {item.quote}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </Container>

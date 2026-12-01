@@ -37,7 +37,7 @@ export const ExperiencesDetailPage = () => {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-linear-to-t from-black via-black/80 to-transparent" />
         </div>
       </div>
-      
+
       <div className="my-10 flex flex-col items-center gap-6 md:gap-10 lg:gap-12">
         <h2 className="text-white text-3xl md:text-4xl lg:text-6xl">
           Documentation
@@ -95,7 +95,7 @@ export const ExperiencesDetailPage = () => {
                     <h3 className="text-2xl font-bold leading-tight text-white md:text-3xl">
                       “{item.highlight}”
                     </h3>
-                    <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-zinc-400">
+                    <p className="mt-4 text-sm leading-relaxed text-zinc-400">
                       {item.quote}
                     </p>
                   </div>

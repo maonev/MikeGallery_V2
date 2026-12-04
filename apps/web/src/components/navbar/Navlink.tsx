@@ -1,6 +1,7 @@
 import { Paths } from "@/routes/paths";
 import { Link } from "react-router";
 import { motion } from "motion/react";
+import CountUp from "../ui/CountUp";
 
 type NavItem = {
   label: string;
@@ -44,11 +45,25 @@ export const NavLink = ({
       />
     )}
 
-    {badge != null && (
-      <span className="relative z-10 grid size-5 place-items-center rounded-full bg-zinc-600 text-[10px] text-white mr-1">
-        {badge}
-      </span>
-    )}
     <span className="relative z-10">{label}</span>
+
+    {badge != null && (
+      <CountUp
+        from={0}
+        to={badge}
+        mode="roll"
+        easing="easeOut"
+        format="standard"
+        separator=","
+        prefix=""
+        suffix=""
+        direction="up"
+        duration={1}
+        delay={0}
+        trigger="view"
+        replayOnHover
+        className="relative z-10 grid size-5 place-items-center rounded-full bg-zinc-600 text-[10px] text-white ml-1"
+      />
+    )}
   </Link>
 );

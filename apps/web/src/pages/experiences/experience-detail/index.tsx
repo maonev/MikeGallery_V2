@@ -63,42 +63,47 @@ export const ExperiencesDetailPage = () => {
         />
       </div>
 
-      <div className="my-10 px-5 flex flex-col items-center gap-2">
-        <h2 className="text-white text-3xl">Testimonials</h2>
-        <p className="text-gray-300 text-[10px] text-center">
+      <div className="my-10 flex flex-col items-center gap-2">
+        <h2 className="text-white text-3xl md:text-4xl lg:text-6xl">
+          Testimonials
+        </h2>
+        <p className="text-gray-300 font-light text-xs md:text-sm lg:text-lg text-center max-w-6xl">
           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Amet sint
           eaque ipsa ab, distinctio iusto, officiis voluptates voluptate
           consequuntur iste corrupti, provident inventore deleniti soluta
           adipisci dolor sequi perferendis ad.
         </p>
 
-        <div className="my-10 flex flex-col gap-6">
+        <div className="my-10 flex flex-col gap-6 max-w-2xl">
           {exp.testimonials.map((item, index) => {
             const isEven = index % 2 === 0;
 
             return (
               <div
                 key={item.id}
-                className={`flex flex-col overflow-hidden bg-[#181818] md:flex-row ${
-                  isEven ? "md:flex-row" : "md:flex-row-reverse"
-                }`}>
-                <div className="aspect-square w-full shrink-0 md:aspect-auto md:w-[42%]">
-                  <img
-                    src={item.photoUrl}
-                    alt={item.name}
-                    className="h-full w-full object-cover grayscale"
-                  />
-                </div>
-
-                <div className="flex flex-1 flex-col justify-between p-8 md:p-10">
-                  <div>
-                    <h3 className="text-2xl font-bold leading-tight text-white md:text-3xl">
-                      “{item.highlight}”
-                    </h3>
-                    <p className="mt-4 text-sm leading-relaxed text-zinc-400">
-                      {item.quote}
-                    </p>
-                  </div>
+                className={`flex flex-col bg-[#181818] rounded-md ${isEven ? "md:flex-row" : "md:flex-row-reverse"}`}>
+                <img
+                  src={item.photoUrl}
+                  alt={item.name}
+                  className="object-cover md:w-2/5 shrink-0 p-1 rounded-lg"
+                />
+                <div className="md:w-3/5 p-3 flex flex-col justify-center gap-3 md:gap-4 text-white">
+                  <h3
+                    className="text-3xl font-semibold leading-tight
+                  ">
+                    “{item.highlight}”
+                  </h3>
+                  <p className="text-xs md:text-sm font-extralight">
+                    {item.quote}
+                  </p>
+                  <p className="mt-7 md:mt-5 text-xs flex flex-col gap-1">
+                    <span className="text-sm md:text-lg font-semibold">
+                      {item.name}
+                    </span>
+                    <span className="text-xs md:text-sm text-gray-400">
+                      {item.role} @ {exp.company}
+                    </span>
+                  </p>
                 </div>
               </div>
             );

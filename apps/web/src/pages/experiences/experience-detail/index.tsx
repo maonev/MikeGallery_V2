@@ -87,7 +87,7 @@ export const ExperiencesDetailPage = () => {
                   alt={item.name}
                   className="object-cover md:w-2/5 shrink-0 p-1 rounded-lg"
                 />
-                <div className="md:w-3/5 p-3 flex flex-col justify-center gap-3 md:gap-4 text-white">
+                <div className="md:w-3/5 py-3 px-5 flex flex-col justify-center gap-3 md:gap-4 text-white">
                   <h3
                     className="text-3xl font-semibold leading-tight
                   ">

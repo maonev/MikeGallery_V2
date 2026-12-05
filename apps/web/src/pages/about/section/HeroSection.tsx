@@ -1,4 +1,6 @@
 import { Container } from "@/components/Container";
+import LogoLoop from "@/components/ui/LogoLoop";
+import { techLogos } from "@/data/techlogos";
 import { motion } from "motion/react";
 
 export const HeroSection = () => {
@@ -56,6 +58,22 @@ export const HeroSection = () => {
             ease: "easeInOut",
             delay: 1,
           }}
+        />
+      </div>
+      <div className="my-20 md:my-30">
+        <LogoLoop
+          logos={techLogos}
+          direction="right"
+          fadeOutWidth={0.17}
+          speed={70}
+          fadeOut={true}
+          gap={44}
+          layout="line"
+          bend={0.5}
+          magnify={0.8}
+          labels="hover"
+          muted={0.5}
+          className="cursor-pointer"
         />
       </div>
     </Container>

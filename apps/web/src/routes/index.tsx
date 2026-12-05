@@ -7,6 +7,9 @@ import { ProjectsDetailPage } from "@/pages/projects/project-detail";
 import { AboutPage } from "@/pages/about";
 import { ContactPage } from "@/pages/contact";
 import { ExperiencesDetailPage } from "@/pages/experiences/experience-detail";
+import { LoginPage } from "@/pages/auth/login";
+import { AuthLayout } from "@/layouts/AuthLayout";
+import { RegisterPage } from "@/pages/auth/register";
 
 export const RoutesPath = () => {
   return (
@@ -24,6 +27,10 @@ export const RoutesPath = () => {
           element={<ExperiencesDetailPage />}
         />
         <Route path={Paths.CONTACT} element={<ContactPage />} />
+      </Route>
+      <Route element={<AuthLayout />}>
+        <Route path={Paths.LOGIN} element={<LoginPage />} />
+        <Route path={Paths.REGISTER} element={<RegisterPage />} />
       </Route>
     </Routes>
   );

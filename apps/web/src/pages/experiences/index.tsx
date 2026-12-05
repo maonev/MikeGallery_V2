@@ -68,7 +68,7 @@ export const ExperienceSection = () => {
   };
 
   return (
-    <section className="py-16 text-white md:py-24">
+    <section className="text-white">
       <Container>
         <header className="flex flex-col gap-2">
           <h2 className="text-4xl font-semibold md:text-6xl">Experience</h2>

@@ -9,6 +9,7 @@ export type Project = {
   contributors: ProjectContributor[];
   imageUrl: string;
   isFeatured: boolean;
+  changelog: boolean;
   desc: string;
   links: Record<string, string>;
   sections: SectionProject[];
@@ -47,6 +48,7 @@ export const PROJECTS: Project[] = [
     ],
     imageUrl: "https://picsum.photos/id/10/800/600",
     isFeatured: true,
+    changelog: true,
     techStack: [
       "Next.js",
       "TypeScript",
@@ -99,6 +101,7 @@ export const PROJECTS: Project[] = [
     ],
     imageUrl: "https://picsum.photos/id/15/800/600",
     isFeatured: false,
+    changelog: true,
     techStack: [
       "React",
       "TypeScript",
@@ -157,6 +160,7 @@ export const PROJECTS: Project[] = [
     ],
     imageUrl: "https://picsum.photos/id/20/800/600",
     isFeatured: true,
+    changelog: true,
     techStack: [
       "React",
       "TypeScript",
@@ -213,6 +217,7 @@ export const PROJECTS: Project[] = [
     ],
     imageUrl: "https://picsum.photos/id/28/800/600",
     isFeatured: false,
+    changelog: false,
     techStack: [
       "Next.js",
       "TypeScript",
@@ -263,6 +268,7 @@ export const PROJECTS: Project[] = [
     ],
     imageUrl: "https://picsum.photos/id/37/800/600",
     isFeatured: true,
+    changelog: false,
     techStack: [
       "React",
       "TypeScript",
@@ -318,6 +324,7 @@ export const PROJECTS: Project[] = [
     ],
     imageUrl: "https://picsum.photos/id/42/800/600",
     isFeatured: false,
+    changelog: false,
     techStack: [
       "Laravel",
       "MySQL",
@@ -369,6 +376,7 @@ export const PROJECTS: Project[] = [
     ],
     imageUrl: "https://picsum.photos/id/49/800/600",
     isFeatured: false,
+    changelog: false,
     techStack: [
       "Next.js",
       "Payload CMS",
@@ -415,6 +423,7 @@ export const PROJECTS: Project[] = [
     contributors: [],
     imageUrl: "https://picsum.photos/id/54/800/600",
     isFeatured: false,
+    changelog: false,
     techStack: [
       "React",
       "TypeScript",
@@ -469,6 +478,7 @@ export const PROJECTS: Project[] = [
     ],
     imageUrl: "https://picsum.photos/id/60/800/600",
     isFeatured: true,
+    changelog: false,
     techStack: [
       "Next.js",
       "TypeScript",
@@ -525,6 +535,7 @@ export const PROJECTS: Project[] = [
     ],
     imageUrl: "https://picsum.photos/id/76/800/600",
     isFeatured: false,
+    changelog: false,
     techStack: [
       "Laravel",
       "MySQL",
@@ -570,6 +581,7 @@ export const PROJECTS: Project[] = [
     contributors: [],
     imageUrl: "https://picsum.photos/id/88/800/600",
     isFeatured: false,
+    changelog: false,
     techStack: [
       "Next.js",
       "MDX",
@@ -621,6 +633,7 @@ export const PROJECTS: Project[] = [
     ],
     imageUrl: "https://picsum.photos/id/103/800/600",
     isFeatured: false,
+    changelog: false,
     techStack: [
       "React",
       "TypeScript",
@@ -676,6 +689,7 @@ export const PROJECTS: Project[] = [
     ],
     imageUrl: "https://picsum.photos/id/119/800/600",
     isFeatured: false,
+    changelog: false,
     techStack: ["Go", "React", "TypeScript", "Redis", "PostgreSQL", "Docker"],
     desc:
       "An infrastructure status page and incident timeline monitor.\n\n" +
@@ -720,6 +734,7 @@ export const PROJECTS: Project[] = [
     ],
     imageUrl: "https://picsum.photos/id/128/800/600",
     isFeatured: false,
+    changelog: false,
     techStack: [
       "React",
       "TypeScript",
@@ -774,6 +789,7 @@ export const PROJECTS: Project[] = [
     ],
     imageUrl: "https://picsum.photos/id/142/800/600",
     isFeatured: false,
+    changelog: false,
     techStack: [
       "Next.js",
       "TypeScript",

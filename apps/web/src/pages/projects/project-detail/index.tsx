@@ -6,6 +6,7 @@ import { useParams } from "react-router";
 import { ProjectSection } from "./section/ProjectSection";
 import { ProjectPager } from "./section/ProjectPager";
 import { OtherProjectsCard } from "./section/OtherProjectsCard";
+import { ChangelogSection } from "./section/ChangeLogSection";
 
 export const ProjectsDetailPage = () => {
   const { slug } = useParams();
@@ -128,6 +129,8 @@ export const ProjectsDetailPage = () => {
             </div>
           </div>
         </div>
+
+        {project.changelog && <ChangelogSection />}
 
         <ProjectPager prev={prev} next={next} />
 

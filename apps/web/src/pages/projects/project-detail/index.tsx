@@ -34,15 +34,6 @@ export const ProjectsDetailPage = () => {
                 className="size-6 rounded-sm md:size-8"
               />
             </div>
-            <div className="flex max-w-xs flex-wrap gap-2">
-              {project.techStack.map((t) => (
-                <span
-                  key={t}
-                  className="whitespace-nowrap rounded-full border border-white/20 px-3.5 py-1.5 text-xs text-white">
-                  {t}
-                </span>
-              ))}
-            </div>
           </div>
           <ProjectDescription desc={project.desc} />
           <div className="flex flex-wrap gap-2">
@@ -85,9 +76,58 @@ export const ProjectsDetailPage = () => {
             Detail About The Project
           </p>
         </div>
-        {project.sections.map((section) => (
-          <ProjectSection key={section.id} section={section} />
-        ))}
+        <div className="flex flex-col lg:flex-row gap-5 lg:gap-10">
+          <div className="lg:w-3/4 flex flex-col gap-10">
+            {project.sections.map((section) => (
+              <ProjectSection key={section.id} section={section} />
+            ))}
+          </div>
+          <div className="lg:w-1/4 text-white flex flex-col gap-3 lg:gap-5 border-t lg:border-l lg:border-t-0 lg:px-5 lg:py-3 lg:sticky lg:top-28 lg:self-start border-white/50 py-5">
+            <div className="flex flex-col gap-2">
+              <p className="text-[10px] lg:text-sm text-gray-400">category</p>
+              <span className="text-sm lg:text-lg">{project.category}</span>
+            </div>
+            <div className="flex flex-col gap-2">
+              <p className="text-[10px] lg:text-sm text-gray-400">year</p>
+              <span className="text-sm lg:text-lg">{project.year}</span>
+            </div>
+            <div className="flex flex-col gap-2">
+              <p className="text-[10px] lg:text-sm text-gray-400">role</p>
+              <span className="text-sm lg:text-lg">
+                {project.role.join(", ")}
+              </span>
+            </div>
+            <div className="flex flex-col gap-2">
+              <p className="text-[10px] lg:text-sm text-gray-400">techstack</p>
+              <div className="flex max-w-xs flex-wrap gap-2">
+                {project.techStack.map((t) => (
+                  <span
+                    key={t}
+                    className="whitespace-nowrap rounded-full border border-white/20 px-3.5 py-1.5 text-xs text-white">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-col gap-2">
+              <p className="text-[10px] lg:text-sm text-gray-400">
+                contributors
+              </p>
+              {project.contributors.map((c) => (
+                <div className="flex items-center gap-3">
+                  <img
+                    src={c.image}
+                    alt={c.image}
+                    className="rounded-full size-10"
+                  />
+                  <a href="#" target="_blank" className="text-sm font-semibold">
+                    {c.name}
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
 
         <ProjectPager prev={prev} next={next} />
 

@@ -8,8 +8,7 @@ export const ProjectSection = ({ section }: { section: SectionProject }) => {
       <div
         className={`grid grid-cols-1 gap-4 md:gap-6 ${
           hasMultipleImages ? "md:grid-cols-2" : ""
-        }`}
-      >
+        }`}>
         {section.imageUrls.map((url) => (
           <img
             key={url}
@@ -21,9 +20,11 @@ export const ProjectSection = ({ section }: { section: SectionProject }) => {
         ))}
       </div>
 
-      <div className="flex flex-col gap-3 md:px-20 lg:px-45">
-        <h2 className="text-xl font-semibold md:text-2xl text-white lg:text-4xl">{section.title}</h2>
-        <p className="text-xs leading-relaxed text-white/70 md:text-sm">
+      <div className="flex flex-col gap-3 md:px-10">
+        <h2 className="text-xl font-semibold md:text-2xl text-white lg:text-4xl">
+          {section.title}
+        </h2>
+        <p className="text-xs leading-relaxed text-white/70 md:text-sm lg:text-base">
           {section.description}
         </p>
       </div>

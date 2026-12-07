@@ -4,12 +4,20 @@ export type Project = {
   title: string;
   slug: string;
   category: string;
+  role: string[];
+  year: string;
+  contributors: ProjectContributor[];
   imageUrl: string;
   isFeatured: boolean;
   desc: string;
   links: Record<string, string>;
   sections: SectionProject[];
   techStack: string[];
+};
+
+export type ProjectContributor = {
+  name: string;
+  image: string;
 };
 
 export type SectionProject = {
@@ -24,7 +32,19 @@ export const PROJECTS: Project[] = [
     id: "1",
     title: "Orvillebury",
     slug: "orvillebury",
-    category: "Blue",
+    category: "Web App",
+    role: ["Full-stack Developer", "System Architect", "Product Ideator"],
+    year: "2025 - 2026",
+    contributors: [
+      {
+        name: "Raka Pratama",
+        image: "https://i.pravatar.cc/300?img=11",
+      },
+      {
+        name: "Nadia Putri",
+        image: "https://i.pravatar.cc/300?img=5",
+      },
+    ],
     imageUrl: "https://picsum.photos/id/10/800/600",
     isFeatured: true,
     techStack: [
@@ -68,7 +88,15 @@ export const PROJECTS: Project[] = [
     id: "2",
     title: "West Lavada",
     slug: "west-lavada",
-    category: "Green",
+    category: "Website",
+    role: ["Full-stack Developer", "UI/UX Designer"],
+    year: "2025",
+    contributors: [
+      {
+        name: "Alya Kusuma",
+        image: "https://i.pravatar.cc/300?img=9",
+      },
+    ],
     imageUrl: "https://picsum.photos/id/15/800/600",
     isFeatured: false,
     techStack: [
@@ -110,7 +138,23 @@ export const PROJECTS: Project[] = [
     id: "3",
     title: "North Katelyn",
     slug: "north-katelyn",
-    category: "Blue",
+    category: "Web App",
+    role: ["Lead Front-end Engineer", "UI/UX Designer", "Product Ideator"],
+    year: "2026",
+    contributors: [
+      {
+        name: "Dimas Saputra",
+        image: "https://i.pravatar.cc/300?img=12",
+      },
+      {
+        name: "Clara Wijaya",
+        image: "https://i.pravatar.cc/300?img=20",
+      },
+      {
+        name: "Bima Nugroho",
+        image: "https://i.pravatar.cc/300?img=14",
+      },
+    ],
     imageUrl: "https://picsum.photos/id/20/800/600",
     isFeatured: true,
     techStack: [
@@ -154,7 +198,19 @@ export const PROJECTS: Project[] = [
     id: "4",
     title: "Lake Destinyland",
     slug: "lake-destinyland",
-    category: "Green",
+    category: "Mobile App",
+    role: ["Mobile Web Developer", "UI/UX Designer"],
+    year: "2024 - 2025",
+    contributors: [
+      {
+        name: "Salsa Rahmadani",
+        image: "https://i.pravatar.cc/300?img=25",
+      },
+      {
+        name: "Fajar Hidayat",
+        image: "https://i.pravatar.cc/300?img=33",
+      },
+    ],
     imageUrl: "https://picsum.photos/id/28/800/600",
     isFeatured: false,
     techStack: [
@@ -196,7 +252,15 @@ export const PROJECTS: Project[] = [
     id: "5",
     title: "Port Jermaine",
     slug: "port-jermaine",
-    category: "Purple",
+    category: "Design System",
+    role: ["Design Systems Engineer", "UI/UX Designer", "Creator"],
+    year: "2026",
+    contributors: [
+      {
+        name: "Kevin Santoso",
+        image: "https://i.pravatar.cc/300?img=52",
+      },
+    ],
     imageUrl: "https://picsum.photos/id/37/800/600",
     isFeatured: true,
     techStack: [
@@ -239,7 +303,19 @@ export const PROJECTS: Project[] = [
     id: "6",
     title: "South Veronicaport",
     slug: "south-veronicaport",
-    category: "Blue",
+    category: "Web App",
+    role: ["Tech Lead", "Full-stack Developer", "Database Architect"],
+    year: "2025 - 2026",
+    contributors: [
+      {
+        name: "Reza Mahendra",
+        image: "https://i.pravatar.cc/300?img=59",
+      },
+      {
+        name: "Putri Maharani",
+        image: "https://i.pravatar.cc/300?img=32",
+      },
+    ],
     imageUrl: "https://picsum.photos/id/42/800/600",
     isFeatured: false,
     techStack: [
@@ -282,7 +358,15 @@ export const PROJECTS: Project[] = [
     id: "7",
     title: "New Marisol",
     slug: "new-marisol",
-    category: "Orange",
+    category: "Website",
+    role: ["Full-stack Developer", "UI/UX Designer"],
+    year: "2025",
+    contributors: [
+      {
+        name: "Dina Anggraini",
+        image: "https://i.pravatar.cc/300?img=44",
+      },
+    ],
     imageUrl: "https://picsum.photos/id/49/800/600",
     isFeatured: false,
     techStack: [
@@ -325,7 +409,10 @@ export const PROJECTS: Project[] = [
     id: "8",
     title: "East Emmet",
     slug: "east-emmet",
-    category: "Green",
+    category: "Web App",
+    role: ["Creator", "Front-end Developer", "UI/UX Designer"],
+    year: "2024",
+    contributors: [],
     imageUrl: "https://picsum.photos/id/54/800/600",
     isFeatured: false,
     techStack: [
@@ -367,7 +454,19 @@ export const PROJECTS: Project[] = [
     id: "9",
     title: "West Roslyn",
     slug: "west-roslyn",
-    category: "Purple",
+    category: "Website",
+    role: ["Full-stack Developer", "UI/UX Designer", "Product Ideator"],
+    year: "2025 - 2026",
+    contributors: [
+      {
+        name: "Bagas Setiawan",
+        image: "https://i.pravatar.cc/300?img=60",
+      },
+      {
+        name: "Tari Nurhaliza",
+        image: "https://i.pravatar.cc/300?img=47",
+      },
+    ],
     imageUrl: "https://picsum.photos/id/60/800/600",
     isFeatured: true,
     techStack: [
@@ -411,7 +510,19 @@ export const PROJECTS: Project[] = [
     id: "10",
     title: "Lake Brionna",
     slug: "lake-brionna",
-    category: "Blue",
+    category: "Web App",
+    role: ["Full-stack Developer", "System Architect"],
+    year: "2025",
+    contributors: [
+      {
+        name: "Ilham Ramadhan",
+        image: "https://i.pravatar.cc/300?img=68",
+      },
+      {
+        name: "Maya Kartika",
+        image: "https://i.pravatar.cc/300?img=49",
+      },
+    ],
     imageUrl: "https://picsum.photos/id/76/800/600",
     isFeatured: false,
     techStack: [
@@ -453,7 +564,10 @@ export const PROJECTS: Project[] = [
     id: "11",
     title: "North Trever",
     slug: "north-trever",
-    category: "Orange",
+    category: "Website",
+    role: ["Front-end Developer", "UI/UX Designer", "Creator"],
+    year: "2024",
+    contributors: [],
     imageUrl: "https://picsum.photos/id/88/800/600",
     isFeatured: false,
     techStack: [
@@ -496,7 +610,15 @@ export const PROJECTS: Project[] = [
     id: "12",
     title: "Port Carlee",
     slug: "port-carlee",
-    category: "Green",
+    category: "Web App",
+    role: ["Full-stack Developer", "Product Ideator"],
+    year: "2026",
+    contributors: [
+      {
+        name: "Arif Budiman",
+        image: "https://i.pravatar.cc/300?img=53",
+      },
+    ],
     imageUrl: "https://picsum.photos/id/103/800/600",
     isFeatured: false,
     techStack: [
@@ -539,7 +661,19 @@ export const PROJECTS: Project[] = [
     id: "13",
     title: "San Bernardino",
     slug: "san-bernardino",
-    category: "Blue",
+    category: "API & Infra",
+    role: ["Back-end Developer", "System Architect"],
+    year: "2025 - 2026",
+    contributors: [
+      {
+        name: "Hendra Wijaya",
+        image: "https://i.pravatar.cc/300?img=57",
+      },
+      {
+        name: "Nisa Amelia",
+        image: "https://i.pravatar.cc/300?img=41",
+      },
+    ],
     imageUrl: "https://picsum.photos/id/119/800/600",
     isFeatured: false,
     techStack: ["Go", "React", "TypeScript", "Redis", "PostgreSQL", "Docker"],
@@ -575,7 +709,15 @@ export const PROJECTS: Project[] = [
     id: "14",
     title: "Fort Wayland",
     slug: "fort-wayland",
-    category: "Purple",
+    category: "Design System",
+    role: ["Front-end Developer", "UI/UX Designer"],
+    year: "2026",
+    contributors: [
+      {
+        name: "Gita Permata",
+        image: "https://i.pravatar.cc/300?img=36",
+      },
+    ],
     imageUrl: "https://picsum.photos/id/128/800/600",
     isFeatured: false,
     techStack: [
@@ -617,7 +759,19 @@ export const PROJECTS: Project[] = [
     id: "15",
     title: "Mount Clarissa",
     slug: "mount-clarissa",
-    category: "Orange",
+    category: "Mobile App",
+    role: ["Full-stack Developer", "UI/UX Designer", "Product Ideator"],
+    year: "2025",
+    contributors: [
+      {
+        name: "Yoga Pratama",
+        image: "https://i.pravatar.cc/300?img=65",
+      },
+      {
+        name: "Larasati Dewi",
+        image: "https://i.pravatar.cc/300?img=45",
+      },
+    ],
     imageUrl: "https://picsum.photos/id/142/800/600",
     isFeatured: false,
     techStack: [

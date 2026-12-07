@@ -1,39 +1,15 @@
 import { Container } from "@/components/Container";
-import Lanyard from "@/components/ui/Lanyard";
 import { contact } from "@/data/contact";
 import { FiArrowUpRight } from "react-icons/fi";
 
 export const ContactPage = () => {
   return (
     <Container>
-      {/* <div style={{ width: "100%", height: "600px" }}></div> */}
       <div className="flex flex-col items-center gap-2 md:gap-3">
-        {/* <Lanyard
-          frontImage="/card-front.png"
-          backImage="/card-back.png"
-          strapImage="/band.png"
-          imageFit="cover"
-          cardColor="#ffde42"
-          orientation="portrait"
-          finish="matte"
-          cornerRadius={0.3}
-          size={0.6}
-          anchor="right"
-          strapLength={0.5}
-          strapColor="#111111"
-          strapWidth={0.65}
-          metal="silver"
-          gravity={1.8}
-          damping={0.5}
-          elasticity={0.5}
-          breeze={0.5}
-          interactive
-          intro
-        /> */}
         <img
           src="/img/avatar.png"
           alt="avatar"
-          className="size-20 bg-blue-200 rounded-full"
+          className="size-20 bg-zinc-900 rounded-full"
         />
         <p className="text-white font-semibold text-xl md:text-3xl">
           Let's work together?

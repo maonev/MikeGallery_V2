@@ -1,6 +1,5 @@
 import { useId, useState } from "react";
 import { FiChevronDown } from "react-icons/fi";
-import { Container } from "@/components/Container";
 import { CHANGELOG_ENTRIES, type ChangelogEntry } from "@/data/changelog";
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", {

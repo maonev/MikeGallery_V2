@@ -6,9 +6,9 @@ export const UserMenu = () => {
   return (
     <div className="flex items-center justify-between">
       <Link
-        to={Paths.REGISTER}
+        to={Paths.LOGIN}
         className="hover:scale-110 hover:transition-all hover:duration-200">
-        <RainbowButton>Register</RainbowButton>
+        <RainbowButton>Login</RainbowButton>
       </Link>
     </div>
   );

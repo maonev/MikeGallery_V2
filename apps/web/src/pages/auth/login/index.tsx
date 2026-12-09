@@ -1,27 +1,46 @@
-import ElectricLogo from "@/components/ui/ElectricLogo";
+import type { FormEvent } from "react";
+import { Link } from "react-router";
+import { Paths } from "@/routes/paths";
+import { AuthCard, AuthField, AuthSubmitButton } from "../AuthCard";
 
 export const LoginPage = () => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+  };
+
   return (
-    <div style={{ width: "100%", height: "480px", position: "relative" }}>
-      <ElectricLogo
-        src="/favicon.svg"
-        color="#3b82f6"
-        glowColor="#ffde42"
-        scale={0.6}
-        strands={4}
-        bend={0.6}
-        crackle={1.5}
-        arcs={1}
-        speed={2.5}
-        interactive
-        intensity={1}
-        glow={1.15}
-        thickness={1.5}
-        flicker={0.6}
-        fill={0.4}
-        cursorIntensity={0.15}
-        cursorRadius={40}
-      />
-    </div>
+    <AuthCard
+      title="Welcome back"
+      description="Log in to continue."
+      footer={
+        <p>
+          Don&rsquo;t have an account?{" "}
+          <Link
+            to={Paths.REGISTER}
+            className="font-medium text-button-primary underline underline-offset-4">
+            Register
+          </Link>
+        </p>
+      }>
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <AuthField
+          label="Email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          placeholder="you@example.com"
+          required
+        />
+        <AuthField
+          label="Password"
+          name="password"
+          type="password"
+          autoComplete="current-password"
+          placeholder="Your password"
+          required
+        />
+        <AuthSubmitButton>Log in</AuthSubmitButton>
+      </form>
+    </AuthCard>
   );
 };

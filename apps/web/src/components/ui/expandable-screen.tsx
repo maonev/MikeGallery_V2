@@ -185,7 +185,7 @@ export function ExpandableScreenContent({
                 }`}
                 aria-label="Close"
               >
-                <X className="h-5 w-5" />
+                <X className="text-black h-5 w-5" />
               </motion.button>
             )}
           </motion.div>

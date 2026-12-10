@@ -8,16 +8,17 @@ export const HeroSection = () => {
   return (
     <Container className="flex flex-col gap-20 md:flex-row md:items-center">
       <div className="flex flex-col gap-3 md:gap-5 xl:pr-50">
-        <h1 className="text-4xl text-white lg:text-6xl">
-          Let's get know about me closer
+        <h1 className="text-4xl font-bold tracking-tight leading-tight text-balance lg:text-6xl">
+          A bit more about{" "}
+          <span className="text-button-primary">what I do</span>
         </h1>
-        <p className="text-[#979797] text-sm">
-          Aaronn is a New York-based visual designer focusing on branding and
-          visual identity. Her portfolio showcases her wide range of work,
-          spanning books, posters and web design.
+        <p className="text-[#979797] text-sm lg:text-lg">
+          Mike is a software engineer focusing on modern development. His
+          portfolio showcases a range of full-stack builds, combining intuitive
+          interfaces with reliable backend systems.
         </p>
         <Link to={Paths.ABOUT} className="py-8 w-fit">
-          <ShinyButton className="bg-button-primary font-bold text-black text-xs">
+          <ShinyButton className="bg-button-primary font-semibold text-black text-xs font-rubik">
             More About Me
           </ShinyButton>
         </Link>

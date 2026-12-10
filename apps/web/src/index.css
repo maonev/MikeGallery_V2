@@ -1,11 +1,34 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Rubik:ital,wght@0,300..900;1,300..900&family=Syne:wght@400..800&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/inter";
 
+@layer base {
+  body {
+    background-color: var(--color-background-primary);
+  }
+  html {
+    @apply font-sans;
+  }
+  h1,
+  h2 {
+    font-family: "Syne", sans-serif;
+    color: white;
+  }
+  p {
+    font-family: "Rubik", sans-serif;
+    color: white;
+  }
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme {
+  --font-syne: "Syne", sans-serif;
+  --font-inter: "Inter", sans-serif;
+  --font-jkt: "Plus Jakarta Sans", sans-serif;
+  --font-rubik: "Rubik", sans-serif;
   --color-background-primary: #000000;
   --color-background-secondary: #131313;
   --color-button-primary: #ffde42;
@@ -130,15 +153,6 @@
   --color-5: oklch(90.7% 0.231 133);
 }
 
-@layer base {
-  body {
-    background-color: var(--color-background-primary)
-  }
-  html {
-    @apply font-sans;
-  }
-}
-
 @theme inline {
   --animate-rainbow: rainbow var(--speed, 2s) infinite linear;
   --color-color-5: var(--color-5);
@@ -147,20 +161,23 @@
   --color-color-2: var(--color-2);
   --color-color-1: var(--color-1);
   @keyframes rainbow {
-  0% {
-    background-position: 0%;
+    0% {
+      background-position: 0%;
     }
-  100% {
-    background-position: 200%;
+    100% {
+      background-position: 200%;
     }
   }
-  --animate-shiny-text: shiny-text 8s infinite
-;
+  --animate-shiny-text: shiny-text 8s infinite;
   @keyframes shiny-text {
-  0%, 90%, 100% {
-    background-position: calc(-100% - var(--shiny-width)) 0;
+    0%,
+    90%,
+    100% {
+      background-position: calc(-100% - var(--shiny-width)) 0;
     }
-  30%, 60% {
-    background-position: calc(100% + var(--shiny-width)) 0;
+    30%,
+    60% {
+      background-position: calc(100% + var(--shiny-width)) 0;
     }
-  }}
+  }
+}

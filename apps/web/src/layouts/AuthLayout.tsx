@@ -12,7 +12,7 @@ export const AuthLayout = () => {
   const initial = shouldReduceMotion ? false : { opacity: 0, y: 24 };
 
   return (
-    <main className="relative min-h-svh overflow-hidden bg-black text-white lg:grid lg:grid-cols-2">
+    <main className="relative min-h-svh overflow-hidden bg-black lg:grid lg:grid-cols-2">
       {/* Ambient Background */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -left-40 -top-40 h-[500px] w-[500px] rounded-full bg-[#ffde42]/[0.06] blur-[150px]" />

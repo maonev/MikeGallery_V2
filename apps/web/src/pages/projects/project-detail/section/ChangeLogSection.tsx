@@ -23,7 +23,7 @@ const Disclosure = ({ title, items }: { title: string; items: string[] }) => {
           aria-expanded={isOpen}
           aria-controls={panelId}
           onClick={() => setIsOpen((open) => !open)}
-          className="flex w-full items-center justify-between py-4 text-left text-sm font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-button-primary">
+          className="flex w-full items-center justify-between py-4 text-left text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-button-primary">
           {title}
           <FiChevronDown
             aria-hidden
@@ -58,9 +58,9 @@ export const ChangelogSection = ({
 }: {
   entries?: ChangelogEntry[];
 }) => (
-  <div className="text-white">
+  <div>
     <div className="flex flex-col py-6 gap-4 border-b border-white/50">
-      <h2 className="text-white text-4xl font-bold md:text-5xl">Changelog</h2>
+      <h2 className="text-4xl font-bold md:text-5xl">Changelog</h2>
       <p className="text-gray-500 text-[10px] font-semibold md:text-xs">
         Detail Changes Of This Project
       </p>
@@ -111,7 +111,7 @@ export const ChangelogSection = ({
               <ul className="list-disc space-y-2 pl-5 text-sm text-white/70 md:text-base">
                 {entry.highlights.map((item) => (
                   <li key={item.lead}>
-                    <strong className="font-semibold text-white">
+                    <strong className="font-semibold">
                       {item.lead}
                     </strong>{" "}
                     {item.text}

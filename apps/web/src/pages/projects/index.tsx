@@ -20,7 +20,7 @@ export const ProjectsPage = () => {
   const hasMore = visibleCount < PROJECTS.length;
 
   return (
-    <Container className="text-white">
+    <Container>
       <Reveal>
         <header className="flex flex-col gap-2">
           <h1 className="text-4xl font-semibold md:text-6xl">My Works</h1>

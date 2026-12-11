@@ -13,7 +13,7 @@ export const ProjectPager = ({
 }) => (
   <nav
     aria-label="Project navigation"
-    className="flex items-center justify-between py-5 text-[10px] text-white font-bold uppercase">
+    className="flex items-center justify-between py-5 text-[10px] font-bold uppercase">
     {prev ? (
       <Link
         to={Paths.PROJECTS_DETAIL(prev.slug)}
@@ -22,9 +22,9 @@ export const ProjectPager = ({
           aria-hidden
           className="transition-transform duration-300 ease-out group-hover:-translate-x-2"
         />
-        <span className="transition-transform duration-300 ease-out group-hover:translate-x-2">
+        <p className="transition-transform duration-300 ease-out group-hover:translate-x-2">
           Previous Work
-        </span>
+        </p>
       </Link>
     ) : (
       <span />
@@ -33,9 +33,9 @@ export const ProjectPager = ({
       <Link
         to={Paths.PROJECTS_DETAIL(next.slug)}
         className="group flex items-start gap-3">
-        <span className="transition-transform duration-300 ease-out group-hover:-translate-x-2">
+        <p className="transition-transform duration-300 ease-out group-hover:-translate-x-2">
           Next work
-        </span>
+        </p>
         <RightArrow
           aria-hidden
           className="transition-transform duration-300 ease-out group-hover:translate-x-2"

@@ -37,7 +37,7 @@ export const ContactPage = () => {
           alt="avatar"
           className="size-20 bg-zinc-900 rounded-full"
         />
-        <p className="text-white font-semibold text-xl md:text-3xl">
+        <p className="font-semibold text-xl md:text-3xl">
           Let's work together?
         </p>
         <p className="text-gray-400 text-center text-xs md:text-base">
@@ -47,7 +47,7 @@ export const ContactPage = () => {
       </div>
       <div className="mt-20 md:px-10 grid grid-cols-2 md:flex md:flex-row md:justify-between gap-4">
         {contact.map((c) => (
-          <div className="text-white flex items-center gap-4">
+          <div className="flex items-center gap-4">
             <div className="w-12 h-12 md:w-16 md:h-16 bg-[#191919] rounded-full flex items-center justify-center shrink-0">
               {c.node}
             </div>
@@ -69,10 +69,10 @@ export const ContactPage = () => {
         contentRadius="24px">
         <div className="relative flex min-h-screen flex-col items-center justify-center px-4 py-12 sm:px-6 sm:py-20">
           <div className="relative z-10 flex flex-col items-center gap-4 text-center sm:gap-6">
-            <h1 className="text-white max-w-2xl text-4xl leading-[90%] font-normal tracking-[-0.03em] mix-blend-exclusion sm:text-5xl md:text-6xl lg:text-7xl">
+            <h1 className="max-w-2xl text-4xl leading-[90%] font-normal tracking-[-0.03em] mix-blend-exclusion sm:text-5xl md:text-6xl lg:text-7xl">
               Join the waitlist
             </h1>
-            <p className="text-white max-w-2xl px-4 text-base leading-[160%] sm:text-lg md:text-xl">
+            <p className="max-w-2xl px-4 text-base leading-[160%] sm:text-lg md:text-xl">
               Be among the first to experience our next-generation platform. Get
               early access to exclusive features and help shape the future of
               productivity.

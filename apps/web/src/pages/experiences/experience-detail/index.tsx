@@ -17,7 +17,7 @@ export const ExperiencesDetailPage = () => {
       <div className="flex flex-col gap-10 md:flex-row md:items-center lg:gap-16">
         <div className="flex flex-col gap-6 md:gap-10 md:w-3/4">
           <div className="flex items-center gap-3">
-            <h1 className="text-white text-2xl font-medium md:text-3xl lg:text-4xl">
+            <h1 className="text-2xl font-medium font-inter md:text-3xl lg:text-4xl">
               {exp.company}
             </h1>
             {/* <img
@@ -39,9 +39,7 @@ export const ExperiencesDetailPage = () => {
       </div>
 
       <div className="my-10 flex flex-col items-center gap-6 md:gap-10 lg:gap-12">
-        <h2 className="text-white text-3xl md:text-4xl lg:text-6xl">
-          Documentation
-        </h2>
+        <h2 className="text-3xl md:text-4xl lg:text-6xl">Documentation</h2>
         <Masonry
           items={exp.imageUrls}
           columnWidth={240}
@@ -64,9 +62,7 @@ export const ExperiencesDetailPage = () => {
       </div>
 
       <div className="my-10 flex flex-col items-center gap-2">
-        <h2 className="text-white text-3xl md:text-4xl lg:text-6xl">
-          Testimonials
-        </h2>
+        <h2 className=" text-3xl md:text-4xl lg:text-6xl">Testimonials</h2>
         <p className="text-gray-300 font-light text-xs md:text-sm lg:text-lg text-center max-w-6xl">
           Lorem ipsum, dolor sit amet consectetur adipisicing elit. Amet sint
           eaque ipsa ab, distinctio iusto, officiis voluptates voluptate
@@ -87,7 +83,7 @@ export const ExperiencesDetailPage = () => {
                   alt={item.name}
                   className="object-cover md:w-2/5 shrink-0 p-1 rounded-lg"
                 />
-                <div className="md:w-3/5 py-3 px-5 flex flex-col justify-center gap-3 md:gap-4 text-white">
+                <div className="md:w-3/5 py-3 px-5 flex flex-col justify-center gap-3 md:gap-4">
                   <h3
                     className="text-3xl font-semibold leading-tight
                   ">

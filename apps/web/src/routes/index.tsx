@@ -10,6 +10,8 @@ import { ExperiencesDetailPage } from "@/pages/experiences/experience-detail";
 import { LoginPage } from "@/pages/auth/login";
 import { AuthLayout } from "@/layouts/AuthLayout";
 import { RegisterPage } from "@/pages/auth/register";
+import { NotFoundPage } from "@/pages/NotFoundPage";
+import { EducationDetailPage } from "@/pages/education/education-detail";
 
 export const RoutesPath = () => {
   return (
@@ -26,12 +28,14 @@ export const RoutesPath = () => {
           path={Paths.WORK_EXPERIENCE_ROUTE}
           element={<ExperiencesDetailPage />}
         />
+        <Route path={Paths.EDUCATION_ROUTE} element={<EducationDetailPage />} />
         <Route path={Paths.CONTACT} element={<ContactPage />} />
       </Route>
       <Route element={<AuthLayout />}>
         <Route path={Paths.LOGIN} element={<LoginPage />} />
         <Route path={Paths.REGISTER} element={<RegisterPage />} />
       </Route>
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 };

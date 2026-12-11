@@ -24,7 +24,7 @@ export const ProjectsHighlightSection = () => {
           My Projects Highlight
         </h2>
         <Link to={Paths.PROJECTS} className="w-fit">
-          <InteractiveHoverButton className="uppercase bg-button-primary text-[10px] md:text-sm hover:border-button-primary font-rubik font-bold">
+          <InteractiveHoverButton className="uppercase bg-button-primary text-[10px] md:text-sm hover:border-button-primary font-rubik font-semibold text-black">
             explore more
           </InteractiveHoverButton>
         </Link>

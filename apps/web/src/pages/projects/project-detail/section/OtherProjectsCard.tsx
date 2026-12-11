@@ -20,7 +20,7 @@ export const OtherProjectsCard = ({
       className="h-64 w-full rounded-2xl object-cover md:h-72 lg:hover:scale-110 transition duration-500"
     />
     <div className="flex flex-col gap-1 items-center text-center md:items-start md:text-start">
-      <p className="text-sm font-semibold uppercase tracking-widest text-white">
+      <p className="text-sm font-semibold uppercase tracking-widest">
         {project.title}
       </p>
       <h2 className="text-xs text-gray-500">{project.category}</h2>

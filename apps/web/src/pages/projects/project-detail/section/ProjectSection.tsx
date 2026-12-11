@@ -21,7 +21,7 @@ export const ProjectSection = ({ section }: { section: SectionProject }) => {
       </div>
 
       <div className="flex flex-col gap-3 md:px-10">
-        <h2 className="text-xl font-semibold md:text-2xl text-white lg:text-4xl">
+        <h2 className="text-xl font-semibold md:text-2xl lg:text-4xl">
           {section.title}
         </h2>
         <p className="text-xs leading-relaxed text-white/70 md:text-sm lg:text-base">

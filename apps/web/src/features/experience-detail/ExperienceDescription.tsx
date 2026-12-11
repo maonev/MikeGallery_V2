@@ -33,7 +33,7 @@ export function ExperienceDescription({ desc }: ExperienceDescriptionProps) {
       {paragraphs.map((paragraph, index) => (
         <p
           key={index}
-          className="text-sm leading-relaxed text-white md:pr-20 lg:text-lg">
+          className="text-sm leading-relaxed font-inter md:pr-20 lg:text-lg">
           {formatTextWithHighlight(paragraph)}
         </p>
       ))}

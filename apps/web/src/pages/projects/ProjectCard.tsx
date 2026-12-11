@@ -20,7 +20,7 @@ export const ProjectCard = ({ project, className = "" }: ProjectCardProps) => (
       <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 font-rubik">
         {project.category}
       </p>
-      <h2 className="text-lg font-medium text-white font-rubik">
+      <h2 className="text-lg font-medium font-rubik">
         {project.title}
       </h2>
     </div>

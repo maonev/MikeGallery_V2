@@ -5,8 +5,8 @@ import { motion } from "motion/react";
 
 export const HeroSection = () => {
   return (
-    <Container className="text-white">
-      <div className="border-b pb-6 md:pb-10 flex flex-col gap-1 md:gap-2">
+    <Container>
+      <div className="border-b border-white/40 pb-6 md:pb-10 flex flex-col gap-1 md:gap-2">
         <h1 className="text-4xl md:text-6xl font-bold">About Me</h1>
         <p className="text-gray-500 text-xs md:text-sm">
           Little Brief About Myself
@@ -14,14 +14,14 @@ export const HeroSection = () => {
       </div>
       <div className="my-10 md:mb-20 grid w-full grid-cols-1 md:grid-cols-2 items-center gap-3 md:px-6">
         <h2 className="text-2xl md:text-5xl lg:text-6xl font-bold">
-          My mission is to make design easier.
+          Building clean software that solves real problems.
         </h2>
-        <p className="text-gray-500 text-sm lg:text-lg font-semibold">
-          Create custom Designs with AARONN that converts more visitors than any
-          website. With lots of unique design, you can easily select a logo
-          without hassle. Create custom landing logos with AARONN that converts
-          more visitors than any website. With lots of revisions, you can easily
-          build a logo without problem.
+        <p className="text-white/50 text-sm lg:text-lg font-medium">
+          Currently, my main focus is leveling up in modern development
+          practices to bridge the gap between solid backend logic and intuitive
+          user experiences. I enjoy breaking down messy technical challenges
+          into clean, decoupled systems, ensuring every piece of code is
+          purposeful, adaptable, and built to run smoothly in production.
         </p>
       </div>
       <div className="relative w-full flex flex-col gap-4 md:flex-row">
@@ -60,22 +60,21 @@ export const HeroSection = () => {
           }}
         />
       </div>
-      <div className="my-20 md:my-30">
-        <LogoLoop
-          logos={techLogos}
-          direction="right"
-          fadeOutWidth={0.17}
-          speed={70}
-          fadeOut={true}
-          gap={44}
-          layout="line"
-          bend={0.5}
-          magnify={0.8}
-          labels="hover"
-          muted={0.5}
-          className="cursor-pointer"
-        />
-      </div>
+
+      <LogoLoop
+        logos={techLogos}
+        direction="right"
+        fadeOutWidth={0.17}
+        speed={110}
+        fadeOut={true}
+        gap={44}
+        layout="line"
+        bend={0.5}
+        magnify={0.8}
+        labels="hover"
+        muted={0.5}
+        className="cursor-pointer text-white"
+      />
     </Container>
   );
 };

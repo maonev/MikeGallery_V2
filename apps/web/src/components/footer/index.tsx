@@ -33,15 +33,13 @@ export const Footer = () => {
           <Logo />
 
           <div className="text-sm flex flex-col gap-1 md:text-base md:justify-self-center">
-            <p className="font-rubik font-bold text-white">Indonesia</p>
+            <p className="font-rubik font-bold">Indonesia</p>
             <p className="font-rubik text-zinc-400">(UTC+7)</p>
           </div>
 
           <div className="flex flex-col gap-2 text-sm md:text-base md:justify-self-end">
-            <p className="font-rubik font-bold text-white">
-              Let&apos;s connect
-            </p>
-            <div className="flex items-center gap-3 text-xl text-white">
+            <p className="font-rubik font-bold">Let&apos;s connect</p>
+            <div className="flex items-center gap-3 text-xl">
               <a
                 href="https://github.com/maonev"
                 target="_blank"

@@ -31,7 +31,7 @@ export const ProjectsDetailPage = () => {
         <div className="flex flex-col gap-8 md:gap-10 md:w-3/4">
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
-              <h1 className="text-white text-2xl font-medium md:text-3xl lg:text-4xl font-inter">
+              <h1 className="text-2xl font-medium md:text-3xl lg:text-4xl font-inter">
                 {project.title}
               </h1>
               <img
@@ -75,9 +75,7 @@ export const ProjectsDetailPage = () => {
       </div>
       <StaggerContainer className="flex flex-col my-20 gap-10 lg:gap-20">
         <Reveal className="flex flex-col items-center justify-center py-6 gap-4 border-b border-white/50">
-          <h2 className="text-white text-4xl font-bold md:text-5xl">
-            Project Detail
-          </h2>
+          <h2 className="text-4xl font-bold md:text-5xl">Project Detail</h2>
           <p className="text-gray-500 text-[10px] font-semibold md:text-xs">
             Detail About The Project
           </p>
@@ -91,30 +89,28 @@ export const ProjectsDetailPage = () => {
               </StaggerItem>
             ))}
           </div>
-          <Reveal className="lg:w-1/4 text-white flex flex-col gap-3 lg:gap-5 border-t lg:border-l lg:border-t-0 lg:px-5 lg:py-3 lg:sticky lg:top-28 lg:self-start border-white/50 py-5">
+          <Reveal className="lg:w-1/4 flex flex-col gap-3 lg:gap-5 border-t lg:border-l lg:border-t-0 lg:px-5 lg:py-3 lg:sticky lg:top-28 lg:self-start border-white/50 py-5">
             <div className="flex flex-col gap-2">
               <p className="text-[10px] lg:text-sm text-gray-400">category</p>
-              <span className="text-sm lg:text-lg">{project.category}</span>
+              <p className="text-sm lg:text-lg">{project.category}</p>
             </div>
             <div className="flex flex-col gap-2">
               <p className="text-[10px] lg:text-sm text-gray-400">year</p>
-              <span className="text-sm lg:text-lg">{project.year}</span>
+              <p className="text-sm lg:text-lg">{project.year}</p>
             </div>
             <div className="flex flex-col gap-2">
               <p className="text-[10px] lg:text-sm text-gray-400">role</p>
-              <span className="text-sm lg:text-lg">
-                {project.role.join(", ")}
-              </span>
+              <p className="text-sm lg:text-lg">{project.role.join(", ")}</p>
             </div>
             <div className="flex flex-col gap-2">
               <p className="text-[10px] lg:text-sm text-gray-400">techstack</p>
               <div className="flex max-w-xs flex-wrap gap-2">
                 {project.techStack.map((t) => (
-                  <span
+                  <p
                     key={t}
-                    className="whitespace-nowrap rounded-full border border-white/20 px-3.5 py-1.5 text-xs text-white">
+                    className="whitespace-nowrap rounded-full border border-white/20 px-3.5 py-1.5 text-xs">
                     {t}
-                  </span>
+                  </p>
                 ))}
               </div>
             </div>
@@ -143,7 +139,7 @@ export const ProjectsDetailPage = () => {
         <ProjectPager prev={prev} next={next} />
 
         <StaggerContainer className="flex flex-col gap-10">
-          <h2 className="text-center text-3xl font-semibold md:text-5xl text-white">
+          <h2 className="text-center text-3xl font-semibold md:text-5xl">
             Other Projects
           </h2>
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">

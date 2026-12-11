@@ -19,7 +19,7 @@ export const LoginPage = () => {
           <LockKeyhole className="h-5 w-5 text-button-primary" />
         </div>
 
-        <h2 className="text-3xl font-semibold tracking-tight text-white">
+        <h2 className="text-3xl font-semibold tracking-tight">
           Welcome back.
         </h2>
 

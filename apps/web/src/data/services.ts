@@ -7,31 +7,33 @@ type Service = {
 
 export const SERVICES: Service[] = [
   {
-    id: "branding",
-    title: "Branding",
+    id: "frontend-engineering",
+    title: "Frontend Engineering",
     description:
-      "Cohesive visual identities—from logos to color systems and typography—packaged into practical guidelines built for real-world use.",
-    deliverables: "Logo suite, typography & color tokens, brand book",
+      "Building responsive, interactive user interfaces with clean component architecture, turning designs into fast, accessible experiences across devices.",
+    deliverables:
+      "Single-page apps, reusable UI systems, smooth micro-interactions",
   },
   {
-    id: "ux-design",
-    title: "UX Design",
+    id: "backend-apis",
+    title: "Backend & API Architecture",
     description:
-      "Auditing friction points in your product and restructuring user journeys so every interaction feels intuitive from day one.",
-    deliverables: "UX audits, user journeys, interactive wireframes",
+      "Designing secure, modular server-side systems and well documented APIs built to handle complex business logic and scale reliably.",
+    deliverables: "RESTful APIs, auth, and role systems",
   },
   {
-    id: "ui-design",
-    title: "UI Design",
+    id: "database-optimization",
+    title: "Database & System Design",
     description:
-      "Crisp, high-contrast interfaces engineered around modular components that scale effortlessly across screens.",
-    deliverables: "Component library, high-fidelity UI, clickable prototypes",
+      "Structuring relational schemas, optimizing slow queries, and ensuring data integrity from initial ERD planning to production workloads.",
+    deliverables: "ERD architecture, SQL query tuning, indexing & transactions",
   },
   {
-    id: "development",
-    title: "Development",
+    id: "fullstack-deployment",
+    title: "E2E Product Delivery",
     description:
-      "Shipping production-ready web apps from pixel-accurate front ends to resilient back-end APIs and cloud deployment.",
-    deliverables: "React & TypeScript apps, NestJS APIs, cloud CI/CD",
+      "Taking ideas from zero to live production, connecting decoupled front ends and back ends with cloud/serverless databases, storage, and automated workflows.",
+    deliverables:
+      "Full-stack web apps, cloud & storage setup, production deployment",
   },
 ];

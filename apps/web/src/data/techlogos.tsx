@@ -32,11 +32,6 @@ export const techLogos: TechLogos[] = [
     hoverColor: "#3178C6",
   },
   {
-    node: <SiJavascript className={iconClass} />,
-    title: "JavaScript",
-    hoverColor: "#F7DF1E",
-  },
-  {
     node: <SiPython className={iconClass} />,
     title: "Python",
     hoverColor: "#3776AB",
@@ -45,6 +40,11 @@ export const techLogos: TechLogos[] = [
     node: <SiPhp className={iconClass} />,
     title: "PHP",
     hoverColor: "#777BB4",
+  },
+  {
+    node: <SiJavascript className={iconClass} />,
+    title: "JavaScript",
+    hoverColor: "#F7DF1E",
   },
 
   // Frameworks & Tools

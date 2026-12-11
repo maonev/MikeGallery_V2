@@ -10,8 +10,6 @@ import {
 import { CopyButton } from "../ui/copy-button";
 
 export const Footer = () => {
-  const currentYear = new Date().getFullYear();
-
   return (
     <footer className="p-8 bg-background-secondary ">
       <div className="flex flex-col gap-5 md:gap-12 w-full max-w-6xl mx-auto">
@@ -64,7 +62,7 @@ export const Footer = () => {
           <span>
             <CircleLetterC size={10} />
           </span>
-          {currentYear}. MikeGallery. All rights reserved.
+          {new Date().getFullYear()} MikeGallery. All rights reserved.
         </p>
       </div>
     </footer>

@@ -125,7 +125,7 @@ export const LoginPage = () => {
       {/* Footer */}
       <div className="mt-10 border-t border-white/6 pt-5 text-center">
         <p className="text-[11px] tracking-wide text-neutral-600">
-          PROTECTED & SECURED BY SUPABASE
+          PROTECTED & SECURED BY NEON
         </p>
       </div>
     </div>

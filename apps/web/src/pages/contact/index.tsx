@@ -47,7 +47,7 @@ export const ContactPage = () => {
             and scale your next software product.
           </p>
         </div>
-        <div className="mt-20 md:px-10 grid grid-cols-2 md:flex md:flex-row md:justify-center gap-4 md:gap-20">
+        <div className="mt-20 md:px-10 grid grid-cols-1 md:flex md:flex-row md:justify-center gap-4 md:gap-20">
           {contact.map((c) => (
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 md:w-16 md:h-16 bg-[#191919] rounded-full flex items-center justify-center shrink-0">

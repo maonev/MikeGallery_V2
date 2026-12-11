@@ -85,7 +85,7 @@ export const ExperiencesDetailPage = () => {
                 />
                 <div className="md:w-3/5 py-3 px-5 flex flex-col justify-center gap-3 md:gap-4">
                   <h3
-                    className="text-3xl font-semibold leading-tight
+                    className="text-3xl font-semibold leading-tight font-inter
                   ">
                     “{item.highlight}”
                   </h3>

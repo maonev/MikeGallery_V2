@@ -2,6 +2,7 @@ import { Outlet, useLocation } from "react-router";
 import { motion, useReducedMotion } from "motion/react";
 
 import ElectricLogo from "@/components/ui/ElectricLogo";
+import { CircleLetterC } from "lucide-react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -15,9 +16,9 @@ export const AuthLayout = () => {
     <main className="relative min-h-svh overflow-hidden bg-black lg:grid lg:grid-cols-2">
       {/* Ambient Background */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-40 -top-40 h-[500px] w-[500px] rounded-full bg-[#ffde42]/[0.06] blur-[150px]" />
+        <div className="absolute -left-40 -top-40 h-125 w-125 rounded-full bg-button-primary/6 blur-[150px]" />
 
-        <div className="absolute -bottom-40 right-0 h-[400px] w-[400px] rounded-full bg-[#ffde42]/[0.04] blur-[150px]" />
+        <div className="absolute -bottom-40 right-0 h-100 w-100 rounded-full bg-button-primary/4 blur-[150px]" />
       </div>
 
       {/* LEFT: BRANDING */}
@@ -38,7 +39,7 @@ export const AuthLayout = () => {
             ease: EASE,
           }}
           className="relative flex items-center justify-center">
-          <div className="absolute h-48 w-48 rounded-full bg-[#ffde42]/10 blur-[90px] lg:h-80 lg:w-80" />
+          <div className="absolute h-48 w-48 rounded-full bg-button-primary/10 blur-[90px] lg:h-80 lg:w-80" />
 
           <div className="relative aspect-square w-40 sm:w-48 lg:w-[min(26rem,38vw)]">
             <ElectricLogo
@@ -75,7 +76,7 @@ export const AuthLayout = () => {
           className="hidden max-w-md text-center lg:block">
           <h1 className="text-4xl font-semibold tracking-tight">
             Welcome to
-            <span className="block text-[#ffde42]">
+            <span className="block text-button-primary">
               something extraordinary.
             </span>
           </h1>
@@ -87,8 +88,11 @@ export const AuthLayout = () => {
         </motion.div>
 
         {/* Copyright */}
-        <div className="absolute bottom-8 hidden text-xs text-neutral-600 lg:block">
-          © {new Date().getFullYear()} Your Brand. All rights reserved.
+        <div className="lg:flex lg:gap-1 lg:items-center absolute bottom-8 hidden text-xs text-neutral-600">
+          <span>
+            <CircleLetterC size={10} />
+          </span>{" "}
+          {new Date().getFullYear()} MikeGallery. All rights reserved.
         </div>
       </section>
 

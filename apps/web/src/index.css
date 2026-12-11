@@ -12,7 +12,8 @@
     @apply font-sans;
   }
   h1,
-  h2 {
+  h2,
+  h3 {
     font-family: "Syne", sans-serif;
     color: white;
   }
@@ -24,8 +25,13 @@
     color: white;
     font-family: "Inter", sans-serif;
   }
-  button, strong, a {
+  strong,
+  a {
     color: white;
+  }
+  button {
+    color: white;
+    cursor: pointer;
   }
 }
 

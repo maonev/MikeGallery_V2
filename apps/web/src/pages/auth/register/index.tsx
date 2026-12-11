@@ -131,7 +131,7 @@ export const RegisterPage = () => {
             className="h-11 rounded-xl border-white/10 bg-white/4 px-3 text-sm text-white placeholder:text-neutral-600 focus-visible:border-yellow-400 focus-visible:ring-yellow-400/20"
           />
 
-          <p className="text-[11px] text-neutral-600">
+          <p className="text-[11px] text-neutral-500">
             Use at least 8 characters.
           </p>
         </div>
@@ -158,7 +158,7 @@ export const RegisterPage = () => {
       {/* Footer */}
       <div className="mt-10 border-t border-white/6 pt-5 text-center">
         <p className="text-[11px] tracking-wide text-neutral-600">
-          PROTECTED & SECURED BY SUPABASE
+          PROTECTED & SECURED BY NEON
         </p>
       </div>
     </div>

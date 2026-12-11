@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import { FiChevronDown } from "react-icons/fi";
 import { CHANGELOG_ENTRIES, type ChangelogEntry } from "@/data/changelog";
+import { Reveal } from "@/components/animations/Reveal";
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
   dateStyle: "long",
@@ -67,69 +68,71 @@ export const ChangelogSection = ({
 
     <ol className="mt-10">
       {entries.map((entry) => (
-        <li key={entry.id} className="grid md:grid-cols-[9rem_1fr]">
-          <div className="flex items-center gap-3 pb-6 md:sticky md:top-28 md:flex-col md:items-start md:self-start md:pb-0 md:pr-6">
-            <time dateTime={entry.date} className="text-sm text-white/60">
-              {dateFormatter.format(new Date(entry.date))}
-            </time>
-            <span className="rounded-md border border-white/15 px-2.5 py-1 text-sm font-semibold">
-              {entry.badge}
-            </span>
-          </div>
+        <Reveal>
+          <li key={entry.id} className="grid md:grid-cols-[9rem_1fr]">
+            <div className="flex items-center gap-3 pb-6 md:sticky md:top-28 md:flex-col md:items-start md:self-start md:pb-0 md:pr-6">
+              <time dateTime={entry.date} className="text-sm text-white/60">
+                {dateFormatter.format(new Date(entry.date))}
+              </time>
+              <span className="rounded-md border border-white/15 px-2.5 py-1 text-sm font-semibold">
+                {entry.badge}
+              </span>
+            </div>
 
-          <article className="relative flex flex-col gap-5 pb-16 md:border-l md:border-white/15 md:pl-10">
-            <span
-              aria-hidden
-              className="absolute left-0 top-3 hidden size-3 -translate-x-1/2 rounded-full bg-white md:block"
-            />
-
-            <h3 className="text-2xl font-semibold md:text-3xl">
-              {entry.title}
-            </h3>
-
-            <ul className="flex flex-wrap gap-2">
-              {entry.tags.map((tag) => (
-                <li
-                  key={tag}
-                  className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70">
-                  {tag}
-                </li>
-              ))}
-            </ul>
-
-            {entry.image && (
-              <img
-                src={entry.image.src}
-                alt={entry.image.alt}
-                loading="lazy"
-                className="aspect-video w-full rounded-xl border border-white/10 object-cover"
+            <article className="relative flex flex-col gap-5 pb-16 md:border-l md:border-white/15 md:pl-10">
+              <span
+                aria-hidden
+                className="absolute left-0 top-3 hidden size-3 -translate-x-1/2 rounded-full bg-white md:block"
               />
-            )}
 
-            <ul className="list-disc space-y-2 pl-5 text-sm text-white/70 md:text-base">
-              {entry.highlights.map((item) => (
-                <li key={item.lead}>
-                  <strong className="font-semibold text-white">
-                    {item.lead}
-                  </strong>{" "}
-                  {item.text}
-                </li>
-              ))}
-            </ul>
+              <h3 className="text-2xl font-semibold md:text-3xl">
+                {entry.title}
+              </h3>
 
-            {entry.details && entry.details.length > 0 && (
-              <div className="divide-y divide-white/15">
-                {entry.details.map((detail) => (
-                  <Disclosure
-                    key={detail.title}
-                    title={detail.title}
-                    items={detail.items}
-                  />
+              <ul className="flex flex-wrap gap-2">
+                {entry.tags.map((tag) => (
+                  <li
+                    key={tag}
+                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70">
+                    {tag}
+                  </li>
                 ))}
-              </div>
-            )}
-          </article>
-        </li>
+              </ul>
+
+              {entry.image && (
+                <img
+                  src={entry.image.src}
+                  alt={entry.image.alt}
+                  loading="lazy"
+                  className="aspect-video w-full rounded-xl border border-white/10 object-cover"
+                />
+              )}
+
+              <ul className="list-disc space-y-2 pl-5 text-sm text-white/70 md:text-base">
+                {entry.highlights.map((item) => (
+                  <li key={item.lead}>
+                    <strong className="font-semibold text-white">
+                      {item.lead}
+                    </strong>{" "}
+                    {item.text}
+                  </li>
+                ))}
+              </ul>
+
+              {entry.details && entry.details.length > 0 && (
+                <div className="divide-y divide-white/15">
+                  {entry.details.map((detail) => (
+                    <Disclosure
+                      key={detail.title}
+                      title={detail.title}
+                      items={detail.items}
+                    />
+                  ))}
+                </div>
+              )}
+            </article>
+          </li>
+        </Reveal>
       ))}
     </ol>
   </div>

@@ -7,6 +7,11 @@ import { ProjectSection } from "./section/ProjectSection";
 import { ProjectPager } from "./section/ProjectPager";
 import { OtherProjectsCard } from "./section/OtherProjectsCard";
 import { ChangelogSection } from "./section/ChangeLogSection";
+import { Reveal } from "@/components/animations/Reveal";
+import {
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/animations/StaggerContainer";
 
 export const ProjectsDetailPage = () => {
   const { slug } = useParams();
@@ -26,7 +31,7 @@ export const ProjectsDetailPage = () => {
         <div className="flex flex-col gap-8 md:gap-10 md:w-3/4">
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
-              <h1 className="text-white text-2xl font-medium md:text-3xl lg:text-4xl">
+              <h1 className="text-white text-2xl font-medium md:text-3xl lg:text-4xl font-inter">
                 {project.title}
               </h1>
               <img
@@ -68,22 +73,25 @@ export const ProjectsDetailPage = () => {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-black via-black/80 to-transparent" />
         </div>
       </div>
-      <div className="flex flex-col my-20 gap-10 lg:gap-20">
-        <div className="flex flex-col items-center justify-center py-6 gap-4 border-b border-white/50">
+      <StaggerContainer className="flex flex-col my-20 gap-10 lg:gap-20">
+        <Reveal className="flex flex-col items-center justify-center py-6 gap-4 border-b border-white/50">
           <h2 className="text-white text-4xl font-bold md:text-5xl">
             Project Detail
           </h2>
           <p className="text-gray-500 text-[10px] font-semibold md:text-xs">
             Detail About The Project
           </p>
-        </div>
+        </Reveal>
+
         <div className="flex flex-col lg:flex-row gap-5 lg:gap-10">
           <div className="lg:w-3/4 flex flex-col gap-10">
             {project.sections.map((section) => (
-              <ProjectSection key={section.id} section={section} />
+              <StaggerItem key={section.id}>
+                <ProjectSection section={section} />
+              </StaggerItem>
             ))}
           </div>
-          <div className="lg:w-1/4 text-white flex flex-col gap-3 lg:gap-5 border-t lg:border-l lg:border-t-0 lg:px-5 lg:py-3 lg:sticky lg:top-28 lg:self-start border-white/50 py-5">
+          <Reveal className="lg:w-1/4 text-white flex flex-col gap-3 lg:gap-5 border-t lg:border-l lg:border-t-0 lg:px-5 lg:py-3 lg:sticky lg:top-28 lg:self-start border-white/50 py-5">
             <div className="flex flex-col gap-2">
               <p className="text-[10px] lg:text-sm text-gray-400">category</p>
               <span className="text-sm lg:text-lg">{project.category}</span>
@@ -127,24 +135,26 @@ export const ProjectsDetailPage = () => {
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
         </div>
 
-        {project.changelog && <ChangelogSection />}
+        <Reveal>{project.changelog && <ChangelogSection />}</Reveal>
 
         <ProjectPager prev={prev} next={next} />
 
-        <section className="flex flex-col gap-10">
+        <StaggerContainer className="flex flex-col gap-10">
           <h2 className="text-center text-3xl font-semibold md:text-5xl text-white">
             Other Projects
           </h2>
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {otherProjects.map((p) => (
-              <OtherProjectsCard key={p.id} project={p} />
+              <StaggerItem key={p.id}>
+                <OtherProjectsCard project={p} />
+              </StaggerItem>
             ))}
           </div>
-        </section>
-      </div>
+        </StaggerContainer>
+      </StaggerContainer>
     </Container>
   );
 };

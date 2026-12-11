@@ -13,7 +13,7 @@ function formatTextWithHighlight(text: string) {
       HIGHLIGHT_REGEX.lastIndex = 0;
 
       return (
-        <span key={idx} className="font-medium text-amber-400">
+        <span key={idx} className="font-semibold text-yellow-300">
           {part}
         </span>
       );
@@ -31,7 +31,7 @@ export function ProjectDescription({ desc }: ProjectDescriptionProps) {
   return (
     <div className="space-y-4">
       {paragraphs.map((paragraph, index) => (
-        <p key={index} className="text-sm leading-relaxed text-white md:pr-20 lg:text-lg">
+        <p key={index} className="text-sm leading-relaxed text-white md:pr-20 lg:text-lg font-inter">
           {formatTextWithHighlight(paragraph)}
         </p>
       ))}

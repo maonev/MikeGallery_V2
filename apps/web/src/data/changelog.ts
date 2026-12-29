@@ -20,7 +20,8 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
       src: "https://picsum.photos/id/180/1600/900",
       alt: "Project detail page",
     },
-    highlights: [ // dont need to lead
+    // dont need to lead
+    highlights: [
       {
         lead: "Project detail",
         text: "with story sections and a photo gallery",

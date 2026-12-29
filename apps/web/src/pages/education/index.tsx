@@ -6,58 +6,77 @@ import { FiArrowUpRight, FiMapPin } from "react-icons/fi";
 
 export const EducationSection = () => {
   return (
-    <Container>
+    <Container className="text-white">
       <Reveal>
-        <header className="flex flex-col gap-2 border-b border-white/20 pb-8">
+        <header className="flex flex-col gap-3 border-b border-white/20 pb-8">
           <h1 className="text-4xl font-semibold md:text-6xl">Education</h1>
 
-          <p className="text-sm font-medium text-white/70">
-            A Brief Look Into My Academic Journey
+          <p className="text-sm font-medium text-white/60">
+            A Look Into My Academic Journey
           </p>
         </header>
       </Reveal>
 
-      <div className="my-12 grid grid-cols-1 gap-5 lg:grid-cols-2">
+      <div className="my-12 flex flex-col gap-16">
         {EDUCATION.map((education, index) => (
-          <Reveal key={education.id} delay={index * 0.1}>
+          <Reveal key={education.id}>
             <Link
               to={`/about/education/${education.slug}`}
-              className="group flex h-full flex-col gap-6 rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition duration-300 hover:border-[#ffde42]/50 hover:bg-white/[0.04] md:p-8">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-[#ffde42]">
-                  {education.startYear} — {education.endYear ?? "Present"}
-                </span>
+              className="group grid grid-cols-1 gap-8 md:grid-cols-2 md:items-center lg:gap-16"
+            >
+              {/* Campus Image */}
+              <div
+                className={`relative overflow-hidden rounded-2xl ${index % 2 !== 0 ? "md:order-2" : ""}`}
+              >
+                <img
+                  src={`https://picsum.photos/seed/campus-${education.id}/1200/800`}
+                  alt={education.institution}
+                  loading="lazy"
+                  className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105"
+                />
 
-                <FiArrowUpRight className="text-xl transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#ffde42]" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+
+                <span className="absolute bottom-5 left-5 text-xs font-medium tracking-widest text-white/80">
+                  {education.location.toUpperCase()}
+                </span>
               </div>
 
-              <div className="flex flex-col gap-2">
-                <h2 className="text-2xl font-semibold transition-colors group-hover:text-[#ffde42] md:text-3xl">
+              {/* Information */}
+              <div
+                className={`flex flex-col gap-5 ${index % 2 !== 0 ? "md:order-1" : ""}`}
+              >
+                <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-[#ffde42]">
+                  <span>0{index + 1}</span>
+                  <span className="h-px w-10 bg-[#ffde42]/50" />
+                  Academic Journey
+                </div>
+
+                <h2 className="text-3xl font-semibold transition-colors group-hover:text-[#ffde42] md:text-4xl lg:text-5xl">
                   {education.institution}
                 </h2>
 
-                <p className="text-sm text-white/60">
-                  {education.degree} · {education.major}
+                <div className="flex flex-col gap-2 text-sm text-white/60">
+                  <span>
+                    {education.degree} · {education.major}
+                  </span>
+
+                  <span>{education.period}</span>
+
+                  <span className="flex items-center gap-2">
+                    <FiMapPin />
+                    {education.location}
+                  </span>
+                </div>
+
+                <p className="max-w-xl text-sm leading-7 text-white/50">
+                  {education.introduction}
                 </p>
 
-                <p className="flex items-center gap-2 text-xs text-white/40">
-                  <FiMapPin />
-                  {education.location}
-                </p>
-              </div>
-
-              <div className="mt-auto flex flex-wrap gap-2 border-t border-white/10 pt-5">
-                <span className="rounded-full bg-white/5 px-3 py-1.5 text-xs text-white/60">
-                  {education.activities.length} Activities
-                </span>
-
-                <span className="rounded-full bg-white/5 px-3 py-1.5 text-xs text-white/60">
-                  {education.achievements.length} Achievements
-                </span>
-
-                <span className="ml-auto self-center text-xs font-semibold text-[#ffde42]">
-                  Explore Journey →
-                </span>
+                <div className="mt-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#ffde42]">
+                  Explore Journey
+                  <FiArrowUpRight className="text-base transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+                </div>
               </div>
             </Link>
           </Reveal>

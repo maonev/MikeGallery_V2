@@ -1,10 +1,22 @@
 import { Container } from "@/components/Container";
 import { Reveal } from "@/components/animations/Reveal";
 import { EDUCATION } from "@/data/education";
+import { ORGANIZATIONS } from "@/data/organization";
+import { VOLUNTEERS } from "@/data/volunteer";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { Link, useParams } from "react-router";
-import { FiArrowUpRight, FiCalendar, FiMapPin } from "react-icons/fi";
-import Masonry from "@/components/ui/Masonry";
+import {
+  FiArrowUpRight,
+  FiCalendar,
+  FiMapPin,
+  FiBookOpen,
+  FiUsers,
+  FiHeart,
+  FiAward,
+} from "react-icons/fi";
+import { Paths } from "@/routes/paths";
+import { PROJECTS } from "@/data/project";
+import { ArrowUpRight } from "lucide-react";
 
 export const EducationDetailPage = () => {
   const { slug } = useParams();
@@ -13,430 +25,316 @@ export const EducationDetailPage = () => {
 
   if (!education) return <NotFoundPage />;
 
-  const creativeImages = education.creations.map((item, index) => ({
-    id: `creation-${index}`,
-    img: item.imageUrl,
-    title: item.title,
-    alt: item.title,
-  }));
+  const matchesEducation = (educationId: string) =>
+    educationId === education.id ||
+    (education.slug === "binus-university" && educationId === "binus");
+
+  const organizationActivities = ORGANIZATIONS.filter((org) =>
+    matchesEducation(org.educationId),
+  );
+
+  const volunteerActivities = VOLUNTEERS.filter((vol) =>
+    matchesEducation(vol.educationId),
+  );
+
+  const thesisProject = PROJECTS.find((project) => project.isThesis);
 
   return (
-    <Container className="text-white">
-      {/* ================================= */}
-      {/* CHAPTER 01 — THE BEGINNING */}
-      {/* ================================= */}
-
-      <Reveal>
-        <section className="grid grid-cols-1 gap-8 border-b border-white/20 pb-12 md:grid-cols-2 md:items-center lg:gap-16">
-          <div className="flex flex-col gap-6">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ffde42]">
-              Chapter 01 / The Beginning
-            </span>
-
-            <h1 className="text-4xl font-semibold leading-tight md:text-5xl lg:text-6xl">
-              Where It
-              <br />
-              All Started.
-            </h1>
-
-            <h2 className="text-xl font-medium text-white/80">
-              {education.institution}
-            </h2>
-
-            <div className="flex flex-wrap gap-x-5 gap-y-3 text-xs text-white/50">
-              <span className="flex items-center gap-2">
-                <FiCalendar />
-                {education.period}
-              </span>
-
-              {education.duration && (
-                <span className="italic">({education.duration})</span>
-              )}
-
-              <span className="flex items-center gap-2">
-                <FiMapPin />
-                {education.location}
-              </span>
-            </div>
-
-            <p className="text-sm leading-8 text-white/60 md:text-base">
-              {education.introduction}
-            </p>
-
-            <div className="border-l-2 border-[#ffde42] py-1 pl-4">
-              <p className="text-sm font-medium">{education.degree}</p>
-
-              <p className="mt-1 text-xs text-white/50">{education.major}</p>
-            </div>
-          </div>
-
-          <div className="relative">
-            <img
-              src="https://picsum.photos/seed/campus-hero/1200/1400"
-              alt={education.institution}
-              className="aspect-[4/5] w-full rounded-2xl object-cover"
-            />
-
-            <div className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-
-            <span className="absolute bottom-5 left-5 text-xs font-medium tracking-widest text-white/80">
-              MALANG, INDONESIA
-            </span>
-          </div>
-        </section>
-      </Reveal>
-
-      {/* ================================= */}
-      {/* CHAPTER 02 — BEYOND THE CLASSROOM */}
-      {/* ================================= */}
-
-      <section className="my-20">
+    <Container>
+      <div className="mx-auto max-w-5xl">
         <Reveal>
-          <header className="mb-12 flex flex-col gap-4">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ffde42]">
-              CHAPTER 02
-            </span>
-
-            <h2 className="text-3xl font-semibold md:text-5xl lg:text-6xl">
-              Beyond the Classroom.
-            </h2>
-
-            <p className="max-w-2xl text-sm leading-7 text-white/50">
-              Experiences beyond academics, from organizational responsibilities
-              to meaningful community involvement.
+          <section className="border-b border-white/10 pb-16 pt-8 md:pb-20">
+            <p className="mb-6 text-xs font-medium uppercase tracking-[0.2em] text-button-primary">
+              Education
             </p>
-          </header>
-        </Reveal>
 
-        <div className="flex flex-col gap-16">
-          {education.activities.map((activity, index) => (
-            <Reveal key={activity.id}>
-              <article className="grid grid-cols-1 gap-8 border-t border-white/15 pt-8 lg:grid-cols-3 lg:gap-12">
-                {/* Activity Heading */}
-
-                <div className="flex flex-col gap-4">
-                  <span className="text-xs font-semibold uppercase tracking-widest text-[#ffde42]">
-                    0{index + 1} / Experience
-                  </span>
-
-                  <h3 className="text-2xl font-semibold md:text-3xl">
-                    {activity.title}
-                  </h3>
-
-                  <span className="text-sm font-medium text-white/80">
-                    {activity.category}
-                  </span>
-
-                  {activity.period && (
-                    <span className="text-xs text-white/40">
-                      {activity.period}
-                    </span>
-                  )}
-                </div>
-
-                {/* Activity Details */}
-
-                <div className="flex flex-col gap-7 lg:col-span-2">
-                  <p className="text-sm leading-8 text-white/60">
-                    {activity.description}
-                  </p>
-
-                  {activity.roles?.length ? (
-                    /* ORGANIZATION: HIMTI */
-
-                    <div className="flex flex-col gap-12">
-                      {activity.roles.map((role) => (
-                        <div key={role.id} className="flex flex-col gap-5">
-                          {/* Role Information */}
-
-                          <div className="border-l-2 border-[#ffde42] py-1 pl-4">
-                            <h4 className="font-semibold">{role.role}</h4>
-
-                            <p className="text-xs text-white/50">
-                              {role.division}
-                            </p>
-
-                            <p className="mt-1 text-xs text-white/40">
-                              {role.period}
-                            </p>
-                          </div>
-
-                          <p className="text-sm leading-7 text-white/60">
-                            {role.description}
-                          </p>
-
-                          {/* Responsibilities */}
-
-                          <div className="flex flex-col gap-3">
-                            <h5 className="text-xs font-semibold uppercase tracking-widest text-white/80">
-                              Responsibilities
-                            </h5>
-
-                            <ul className="flex flex-col gap-3">
-                              {role.responsibilities.map((item, i) => (
-                                <li
-                                  key={i}
-                                  className="flex items-start gap-3 text-sm leading-7 text-white/60"
-                                >
-                                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-[#ffde42]" />
-                                  {item}
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-
-                          {/* Impact */}
-
-                          {role.impact?.length ? (
-                            <div className="flex flex-col gap-3 rounded-xl bg-white/[0.035] p-5">
-                              <h5 className="text-xs font-semibold uppercase tracking-widest text-[#ffde42]">
-                                Contributions & Impact
-                              </h5>
-
-                              {role.impact.map((item, i) => (
-                                <p
-                                  key={i}
-                                  className="text-sm leading-7 text-white/60"
-                                >
-                                  {item}
-                                </p>
-                              ))}
-                            </div>
-                          ) : null}
-
-                          {/* Role Documentation */}
-
-                          {role.imageUrls.length > 0 && (
-                            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                              {role.imageUrls.map((image) => (
-                                <img
-                                  key={image.id}
-                                  src={image.img}
-                                  alt={
-                                    image.alt ?? `${role.role} documentation`
-                                  }
-                                  loading="lazy"
-                                  className="aspect-video w-full rounded-xl object-cover"
-                                />
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    /* VOLUNTEERING: DISABILITY EMPOWERING */
-
-                    <>
-                      {/* Responsibilities */}
-
-                      {activity.responsibilities?.length ? (
-                        <div className="flex flex-col gap-3">
-                          <h4 className="text-xs font-semibold uppercase tracking-widest text-white/80">
-                            Responsibilities
-                          </h4>
-
-                          <ul className="flex flex-col gap-3">
-                            {activity.responsibilities.map((item, i) => (
-                              <li
-                                key={i}
-                                className="flex items-start gap-3 text-sm leading-7 text-white/60"
-                              >
-                                <span className="mt-2 size-1.5 shrink-0 rounded-full bg-[#ffde42]" />
-                                {item}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ) : null}
-
-                      {/* Impact */}
-
-                      {activity.impact?.length ? (
-                        <div className="flex flex-col gap-3 rounded-xl bg-white/[0.035] p-5">
-                          <h4 className="text-xs font-semibold uppercase tracking-widest text-[#ffde42]">
-                            Contributions & Impact
-                          </h4>
-
-                          {activity.impact.map((item, i) => (
-                            <p
-                              key={i}
-                              className="text-sm leading-7 text-white/60"
-                            >
-                              {item}
-                            </p>
-                          ))}
-                        </div>
-                      ) : null}
-
-                      {/* Activity Documentation */}
-
-                      {activity.imageUrls?.length ? (
-                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                          {activity.imageUrls.map((image) => (
-                            <img
-                              key={image.id}
-                              src={image.img}
-                              alt={
-                                image.alt ?? `${activity.title} documentation`
-                              }
-                              loading="lazy"
-                              className="aspect-video w-full rounded-xl object-cover"
-                            />
-                          ))}
-                        </div>
-                      ) : null}
-                    </>
-                  )}
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* ================================= */}
-      {/* CHAPTER 03 — CREATIVE WORK */}
-      {/* ================================= */}
-
-      <section className="my-20">
-        <Reveal>
-          <div className="mb-10 flex flex-col gap-4">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ffde42]">
-              Chapter 03 / Creative Work
-            </span>
-
-            <h2 className="text-3xl font-semibold md:text-5xl lg:text-6xl">
-              Things I've
-              <br />
-              Created.
-            </h2>
-
-            <p className="max-w-2xl text-sm leading-7 text-white/50">
-              A collection of creative works, visual experiments, and designs
-              created throughout my university journey.
-            </p>
-          </div>
-        </Reveal>
-
-        {creativeImages.length > 0 && (
-          <Masonry
-            items={creativeImages}
-            columnWidth={280}
-            gap={12}
-            radius={12}
-            animateFrom="bottom"
-            hoverEffect="lift"
-            captions="none"
-            lightbox
-            draggable={false}
-            columns={2}
-            stagger={0.06}
-            duration={0.6}
-            blurToFocus
-            focusOnHover
-            parallax={0}
-            revealOnScroll
-          />
-        )}
-
-        <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
-          {education.creations.map((creation, index) => (
-            <div key={index} className="flex flex-col gap-2">
-              <span className="text-sm font-medium">{creation.title}</span>
-
-              <span className="text-xs text-white/40">{creation.category}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ================================= */}
-      {/* CHAPTER 04 — CONTINUOUS LEARNING */}
-      {/* ================================= */}
-
-      <section className="my-20 border-t border-white/15 pt-12">
-        <Reveal>
-          <div className="mb-10 flex flex-col gap-4">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ffde42]">
-              Chapter 04 / Continuous Learning
-            </span>
-
-            <h2 className="text-3xl font-semibold md:text-5xl lg:text-6xl">
-              Beyond The
-              <br />
-              Classroom.
-            </h2>
-
-            <p className="max-w-2xl text-sm leading-7 text-white/50">
-              Learning doesn't stop at university. These are some of the
-              additional learning experiences I pursued along the way.
-            </p>
-          </div>
-        </Reveal>
-
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {education.certifications.map((certification, index) => (
-            <Reveal key={index}>
-              <div className="group flex flex-col gap-4">
-                <div className="overflow-hidden rounded-xl border border-white/10">
+            <div className="grid gap-10 md:grid-cols-[1.4fr_0.8fr] md:items-start md:justify-between lg:flex lg:justify-between">
+              <div>
+                <div className="flex items-center gap-4 md:gap-10">
+                  <h1 className="text-3xl font-semibold tracking-tight md:text-6xl">
+                    {education.institution}
+                  </h1>
                   <img
-                    src={certification.imageUrl}
-                    alt={certification.name}
-                    loading="lazy"
-                    className="aspect-video w-full object-cover transition duration-500 group-hover:scale-105"
+                    src={education.logo}
+                    alt="logo"
+                    className="bg-white size-10 md:size-14 lg:size-16 rounded-md object-cover"
                   />
                 </div>
 
-                <div className="flex items-center justify-between gap-4">
-                  <div className="flex flex-col gap-1">
-                    <h3 className="text-sm font-semibold">
-                      {certification.name}
-                    </h3>
+                <p className="mt-5 max-w-xl text-sm leading-7 text-white/55 md:text-base">
+                  {education.introduction}
+                </p>
+              </div>
 
-                    <p className="text-xs text-white/40">
-                      Issued by {certification.issuer}
+              <div className="space-y-4 text-sm">
+                <div className="flex items-start gap-3">
+                  <FiBookOpen className="mt-1 shrink-0 text-button-primary" />
+                  <div>
+                    <p className="text-white/40">Degree</p>
+                    <p className="mt-1">{education.degree}</p>
+                    <p className="text-white/55">{education.major}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <FiCalendar className="mt-1 shrink-0 text-button-primary" />
+                  <div>
+                    <p className="text-white/40">Period</p>
+                    <p className="mt-1">{education.period}</p>
+                    {education.duration && (
+                      <p className="italic text-white/55">
+                        {education.duration}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <FiMapPin className="mt-1 shrink-0 text-button-primary" />
+                  <div>
+                    <p className="text-white/40">Location</p>
+                    <p className="mt-1">{education.location}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </Reveal>
+
+        {/* EXPERIENCES */}
+        <section className="py-16 md:py-20">
+          <Reveal>
+            <div className="mb-10">
+              <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-button-primary">
+                Beyond Academics
+              </p>
+
+              <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
+                Experiences & Involvement
+              </h2>
+
+              <p className="mt-4 max-w-xl text-sm leading-7 text-white/50">
+                Experiences outside the classroom that shaped my perspective,
+                skills, and ability to work with others.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="divide-y divide-white/10 border-y border-white/10">
+            {organizationActivities.map((org) => (
+              <Reveal key={org.id}>
+                <Link
+                  to={Paths.ORGANIZATION(education.slug, org.slug)}
+                  className="group grid gap-5 py-7 transition md:grid-cols-[180px_1fr_auto] md:items-center"
+                >
+                  <div className="flex items-center gap-3 text-sm text-white/40">
+                    <FiUsers className="text-button-primary" />
+                    Organization
+                  </div>
+
+                  <div>
+                    <h3 className="text-xl font-medium transition group-hover:text-button-primary md:text-2xl">
+                      {org.name}
+                    </h3>
+                    <p className="mt-2 max-w-xl text-sm leading-6 text-white/50">
+                      {org.description}
                     </p>
                   </div>
 
-                  <FiArrowUpRight className="shrink-0 text-xl text-[#ffde42]" />
-                </div>
+                  <FiArrowUpRight className="text-xl text-white/40 transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-button-primary" />
+                </Link>
+              </Reveal>
+            ))}
+
+            {volunteerActivities.map((volunteer) => (
+              <Reveal key={volunteer.id}>
+                <Link
+                  to={Paths.VOLUNTEER(education.slug, volunteer.slug)}
+                  className="group grid gap-5 py-7 transition md:grid-cols-[180px_1fr_auto] md:items-center"
+                >
+                  <div className="flex items-center gap-3 text-sm text-white/40">
+                    <FiHeart className="text-button-primary" />
+                    Volunteer
+                  </div>
+
+                  <div>
+                    <h3 className="text-xl font-medium transition group-hover:text-button-primary md:text-2xl">
+                      {volunteer.name}
+                    </h3>
+                    <p className="mt-2 max-w-xl text-sm leading-6 text-white/50">
+                      {volunteer.description}
+                    </p>
+                  </div>
+
+                  <FiArrowUpRight className="text-xl text-white/40 transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-button-primary" />
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        {/* Thesis Project */}
+        {thesisProject && (
+          <section className="mt-24">
+            <Reveal>
+              <div className="mb-8">
+                <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-button-primary">
+                  Academic Project
+                </p>
+
+                <h2 className="text-3xl font-semibold tracking-tight text-white md:text-4xl">
+                  Undergraduate Thesis
+                </h2>
+
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/50 md:text-base">
+                  Turning an academic research project into a practical solution
+                  for a real-world problem.
+                </p>
               </div>
             </Reveal>
-          ))}
-        </div>
-      </section>
 
-      {/* ================================= */}
-      {/* CLOSING */}
-      {/* ================================= */}
+            <Reveal>
+              <Link
+                to={Paths.PROJECTS_DETAIL(thesisProject.slug)}
+                className="group block overflow-hidden rounded-2xl border border-white/10 bg-white/2 transition-colors duration-300 hover:border-button-primary/40"
+              >
+                <div className="grid md:grid-cols-2">
+                  {/* Project Image */}
+                  <div className="relative aspect-4/3 overflow-hidden bg-white/5 md:aspect-auto">
+                    <img
+                      src={thesisProject.imageUrl}
+                      alt={thesisProject.title}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
 
-      <Reveal>
-        <section className="my-20 border-t border-white/15 py-12 text-center">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#ffde42]">
-            End of Academic Journey
-          </p>
+                    <div className="absolute inset-0 bg-linear-to-t from-black/30 to-transparent" />
 
-          <h2 className="text-3xl font-semibold md:text-5xl">
-            And The Journey
-            <br />
-            Continues.
-          </h2>
+                    <span className="absolute left-5 top-5 rounded-full border border-white/15 bg-black/50 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                      Undergraduate Thesis
+                    </span>
+                  </div>
 
-          <p className="mx-auto mt-5 max-w-lg text-sm leading-7 text-white/50">
-            Every experience, collaboration, and challenge became part of the
-            journey that shaped who I am today.
-          </p>
+                  {/* Project Information */}
+                  <div className="flex flex-col justify-between gap-8 p-6 md:p-8 lg:p-10">
+                    <div>
+                      <div className="mb-5 flex flex-wrap items-center gap-3 text-xs text-white/40">
+                        <span>{thesisProject.category}</span>
+                        <span className="h-1 w-1 rounded-full bg-white/30" />
+                        <span>{thesisProject.year}</span>
+                      </div>
 
+                      <h3 className="font-inter text-2xl font-semibold leading-tight text-white transition-colors duration-300 group-hover:text-button-primary md:text-3xl">
+                        {thesisProject.title}
+                      </h3>
+
+                      <p className="mt-5 whitespace-pre-line text-sm leading-7 text-white/55">
+                        {thesisProject.desc.split("\n\n")[0]}
+                      </p>
+                    </div>
+
+                    <div>
+                      {/* Roles */}
+                      <div className="mb-6">
+                        <p className="mb-3 text-xs font-medium uppercase tracking-wider text-white/35">
+                          My Contribution
+                        </p>
+
+                        <div className="flex flex-wrap gap-2">
+                          {thesisProject.role.map((role) => (
+                            <span
+                              key={role}
+                              className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-white/70"
+                            >
+                              {role}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Tech Stack */}
+                      <div className="mb-8">
+                        <p className="mb-3 text-xs font-medium uppercase tracking-wider text-white/35">
+                          Technologies
+                        </p>
+
+                        <div className="flex flex-wrap gap-2">
+                          {thesisProject.techStack.map((tech) => (
+                            <span key={tech} className="text-xs text-white/50">
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* CTA */}
+                      <div className="flex items-center justify-between border-t border-white/10 pt-5">
+                        <span className="text-sm font-medium text-white transition-colors group-hover:text-button-primary">
+                          Explore Project
+                        </span>
+
+                        <ArrowUpRight
+                          size={20}
+                          className="text-white/50 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-button-primary"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Link>
+            </Reveal>
+          </section>
+        )}
+
+        {/* CERTIFICATIONS */}
+        {education.certifications.length > 0 && (
+          <section className="border-t border-white/10 py-14">
+            <Reveal>
+              <div className="mb-8 flex items-center gap-3">
+                <FiAward className="text-button-primary" />
+                <h2 className="text-xl font-semibold">Certifications</h2>
+              </div>
+
+              <div className="divide-y divide-white/10 border-y border-white/10">
+                {education.certifications.map((certification) => (
+                  <div
+                    key={certification.id}
+                    className="flex flex-col justify-between gap-2 py-5 sm:flex-row sm:items-center"
+                  >
+                    <div>
+                      <h3 className="text-sm font-medium">
+                        {certification.name}
+                      </h3>
+                      <p className="mt-1 text-xs text-white/40">
+                        Issued by {certification.issuer} ({certification.year})
+                      </p>
+                    </div>
+
+                    <a
+                      href={certification.linkUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-xs text-white/45 transition hover:text-button-primary"
+                    >
+                      Certificate
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </section>
+        )}
+
+        {/* BACK */}
+        <div className="border-t border-white/10 py-8">
           <Link
             to="/about"
-            className="mt-8 inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-xs font-semibold transition hover:border-[#ffde42] hover:text-[#ffde42]"
+            className="inline-flex items-center gap-2 text-sm text-white/45 transition hover:text-button-primary"
           >
             Back to About
             <FiArrowUpRight />
           </Link>
-        </section>
-      </Reveal>
+        </div>
+      </div>
     </Container>
   );
 };

@@ -7,7 +7,7 @@ export const NotFoundPage = () => {
     <Container className="flex min-h-[70svh] items-center justify-center">
       <div className="flex w-full max-w-3xl flex-col gap-8">
         <div className="flex items-center justify-between border-b border-white/20 pb-4">
-          <span className="text-xs font-bold tracking-widest text-[#ffde42]">
+          <span className="text-xs font-bold tracking-widest text-button-primary">
             YOUR PORTFOLIO
           </span>
 
@@ -15,7 +15,7 @@ export const NotFoundPage = () => {
         </div>
 
         <div className="flex flex-col gap-4">
-          <h1 className="text-8xl font-semibold tracking-tighter text-[#ffde42] md:text-[12rem]">
+          <h1 className="text-8xl font-semibold tracking-tighter text-button-primary md:text-[12rem]">
             404
           </h1>
 
@@ -30,14 +30,16 @@ export const NotFoundPage = () => {
         <div className="flex flex-wrap items-center gap-5">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 rounded-full bg-[#ffde42] px-6 py-3 text-xs font-bold text-black transition hover:scale-105">
+            className="inline-flex items-center gap-2 rounded-full bg-button-primary px-6 py-3 text-xs font-bold text-black transition hover:scale-105"
+          >
             <FiArrowLeft />
             Back to homepage
           </Link>
 
           <Link
             to="/about"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-white/60 transition hover:text-[#ffde42]">
+            className="inline-flex items-center gap-2 text-xs font-semibold text-white/60 transition hover:text-button-primary"
+          >
             Explore About
             <FiArrowUpRight />
           </Link>

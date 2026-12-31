@@ -46,13 +46,13 @@ export const EducationSection = () => {
               <div
                 className={`flex flex-col gap-5 ${index % 2 !== 0 ? "md:order-1" : ""}`}
               >
-                <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-[#ffde42]">
+                <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-button-primary">
                   <span>0{index + 1}</span>
-                  <span className="h-px w-10 bg-[#ffde42]/50" />
+                  <span className="h-px w-10 bg-button-primary/50" />
                   Academic Journey
                 </div>
 
-                <h2 className="text-3xl font-semibold transition-colors group-hover:text-[#ffde42] md:text-4xl lg:text-5xl">
+                <h2 className="text-3xl font-semibold transition-colors group-hover:text-button-primary md:text-4xl lg:text-5xl">
                   {education.institution}
                 </h2>
 
@@ -73,7 +73,7 @@ export const EducationSection = () => {
                   {education.introduction}
                 </p>
 
-                <div className="mt-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#ffde42]">
+                <div className="mt-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-button-primary">
                   Explore Journey
                   <FiArrowUpRight className="text-base transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
                 </div>

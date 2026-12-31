@@ -9,6 +9,7 @@ export type Project = {
   contributors: ProjectContributor[];
   imageUrl: string;
   isFeatured: boolean;
+  isThesis?: boolean;
   changelog: boolean;
   desc: string;
   links: Record<string, string>;
@@ -827,5 +828,32 @@ export const PROJECTS: Project[] = [
         imageUrls: ["https://picsum.photos/id/593/1200/900"],
       },
     ],
+  },
+  {
+    id: "16",
+    title:
+      "Coworking Space Visitor Management System With Digital Check-In/Out And Tracking At EJSC Bakorwil Malang",
+    slug: "ejsc-visitor-management-system",
+    category: "Web Application",
+    role: ["Product Ideator", "UI/UX Designer", "Full-stack Developer"],
+    year: "2025 - 2026",
+    contributors: [],
+    imageUrl: "https://picsum.photos/id/532/800/800",
+    isFeatured: false,
+    isThesis: true,
+    changelog: false,
+    techStack: [
+      "PHP",
+      "Laravel",
+      "MySQL",
+      "Tailwind CSS",
+      "Filament",
+      "Vercel",
+    ],
+    desc:
+      "A visitor management system developed to simplify recurring coworking space registration and provide real-time visibility into visitor occupancy at EJSC Bakorwil Malang.\n\n" +
+      "The system replaces repetitive Google Form submissions with digital booking, check-in/check-out, and visitor tracking features.",
+    links: {},
+    sections: [],
   },
 ];

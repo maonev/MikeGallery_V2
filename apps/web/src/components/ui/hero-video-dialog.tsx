@@ -149,7 +149,7 @@ export function HeroVideoDialog({
               >
                 <XIcon className="size-5" />
               </motion.button>
-              <div className="relative isolate z-1 size-full overflow-hidden rounded-2xl border-2 border-white">
+              <div className="relative isolate z-1 size-full overflow-hidden rounded-2xl">
                 <iframe
                   src={videoSrc}
                   title="Hero Video player"

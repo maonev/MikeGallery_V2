@@ -19,6 +19,7 @@ export type OrganizationRole = {
   responsibilities: string[];
   impact?: string[];
   imageUrls: MasonryItem[];
+  videoLink?: string;
 };
 
 export type Organization = {
@@ -72,6 +73,8 @@ export const ORGANIZATIONS: Organization[] = [
             alt: "HIMTI Vice Manager event documentation 2",
           },
         ],
+        videoLink:
+          "https://www.youtube-nocookie.com/embed/6siHxgULZdc?si=v9HEm7LxLs41gmbt",
       },
       {
         id: "activist",
@@ -106,6 +109,8 @@ export const ORGANIZATIONS: Organization[] = [
             alt: "HIMTI Creative and Design work 3",
           },
         ],
+        videoLink:
+          "https://www.youtube-nocookie.com/embed/6siHxgULZdc?si=v9HEm7LxLs41gmbt",
       },
     ],
   },

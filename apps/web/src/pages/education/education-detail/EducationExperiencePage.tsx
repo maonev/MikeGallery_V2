@@ -4,8 +4,9 @@ import { EDUCATION } from "@/data/education";
 import { ORGANIZATIONS, type Organization } from "@/data/organization";
 import { VOLUNTEERS, type Volunteer } from "@/data/volunteer";
 import { NotFoundPage } from "@/pages/NotFoundPage";
-import { Link, useParams } from "react-router";
+import { data, Link, useParams } from "react-router";
 import { FiArrowLeft, FiCalendar, FiChevronRight } from "react-icons/fi";
+import { HeroVideoDialog } from "@/components/ui/hero-video-dialog";
 
 type ExperienceType = "organization" | "volunteer";
 
@@ -193,7 +194,7 @@ export const EducationExperiencePage = ({
                               src={image.img}
                               alt={image.alt ?? image.title ?? role.role}
                               loading="lazy"
-                              className="aspect-[4/3] w-full object-cover"
+                              className="aspect-4/3 w-full object-cover"
                             />
                             {(image.title || image.description) && (
                               <figcaption className="space-y-1 p-3">
@@ -211,6 +212,17 @@ export const EducationExperiencePage = ({
                             )}
                           </figure>
                         ))}
+                      </div>
+                    )}
+
+                    {role.videoLink && (
+                      <div className="mt-10">
+                        <HeroVideoDialog
+                          animationStyle="from-center"
+                          videoSrc={role.videoLink}
+                          thumbnailSrc="/img/thumbnail.png"
+                          thumbnailAlt="Project Demo Video"
+                        />
                       </div>
                     )}
                   </article>
@@ -282,7 +294,7 @@ export const EducationExperiencePage = ({
                       src={image.img}
                       alt={image.alt ?? image.title ?? activity.data.name}
                       loading="lazy"
-                      className="aspect-[4/3] w-full object-cover"
+                      className="aspect-4/3 w-full object-cover"
                     />
                     {(image.title || image.description) && (
                       <figcaption className="space-y-1 p-3">
@@ -298,6 +310,18 @@ export const EducationExperiencePage = ({
                     )}
                   </figure>
                 ))}
+              </div>
+            )}
+
+            {activity.data.videoLink && (
+              <div className="mt-10 w-full">
+                <HeroVideoDialog
+                  className="w-full"
+                  animationStyle="from-center"
+                  videoSrc={activity.data.videoLink}
+                  thumbnailSrc="/img/thumbnail.png"
+                  thumbnailAlt="Project Demo Video"
+                />
               </div>
             )}
           </section>

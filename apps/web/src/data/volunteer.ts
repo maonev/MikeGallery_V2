@@ -20,6 +20,7 @@ export type Volunteer = {
   responsibilities: string[];
   impact?: string[];
   imageUrls: MasonryItem[];
+  videoLink?: string;
 };
 
 export const VOLUNTEERS: Volunteer[] = [
@@ -57,5 +58,6 @@ export const VOLUNTEERS: Volunteer[] = [
         alt: "Disability Empowering volunteer activity 3",
       },
     ],
+    videoLink: "https://www.youtube-nocookie.com/embed/6siHxgULZdc?si=v9HEm7LxLs41gmbt",
   },
 ];

@@ -323,17 +323,6 @@ export const EducationDetailPage = () => {
             </Reveal>
           </section>
         )}
-
-        {/* BACK */}
-        <div className="border-t border-white/10 py-8">
-          <Link
-            to="/about"
-            className="inline-flex items-center gap-2 text-sm text-white/45 transition hover:text-button-primary"
-          >
-            Back to About
-            <FiArrowUpRight />
-          </Link>
-        </div>
       </div>
     </Container>
   );

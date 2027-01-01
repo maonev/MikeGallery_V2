@@ -4,7 +4,7 @@ import { EDUCATION } from "@/data/education";
 import { ORGANIZATIONS, type Organization } from "@/data/organization";
 import { VOLUNTEERS, type Volunteer } from "@/data/volunteer";
 import { NotFoundPage } from "@/pages/NotFoundPage";
-import { data, Link, useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import { FiArrowLeft, FiCalendar, FiChevronRight } from "react-icons/fi";
 import { HeroVideoDialog } from "@/components/ui/hero-video-dialog";
 
